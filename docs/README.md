@@ -9,5 +9,6 @@ Indeks dokumen proyek:
 | [`STAGE1_MODEL_GUIDE.md`](STAGE1_MODEL_GUIDE.md) | Model karakter/papan Tahap 1: rig, material, offset, dan cara pakai. |
 | [`STAGE2_PHYSICS_GUIDE.md`](STAGE2_PHYSICS_GUIDE.md) | Fisika skateboard Tahap 2: model gerak, parameter, lereng, dan pengujian. |
 | [`STAGE3_GUIDE.md`](STAGE3_GUIDE.md) | Animasi prosedural, kamera sinematik, mantel, kontrol touchscreen, dan scene uji Tahap 3. |
+| [`ANDROID_BUILD.md`](ANDROID_BUILD.md) | Build APK release, penandatanganan, dan kebijakan keystore/update. |
 
 Dokumen baru ditambahkan ke tabel ini agar mudah ditemukan.

@@ -1,0 +1,31 @@
+# Godot 4+ generated files
+.godot/
+/android/
+
+# Export artifacts and credentials
+export.cfg
+export_credentials.cfg
+*.apk
+*.aab
+*.pck
+*.zip
+build/
+.gradle/
+
+# Android signing material (never commit)
+*.keystore
+*.jks
+.ci-release.keystore
+
+# Imported/translated artifacts
+*.translation
+
+# IDE / OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local logs and temp files
+*.log
+*.tmp

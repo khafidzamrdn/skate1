@@ -36,6 +36,9 @@ var _push_timer := 0.0
 var _landing_timer := 0.0
 var _landing_impact := 0.0
 var _ready_for_animation := false
+var _trick_active := false
+var _trick_pose := ""
+var _trick_progress := 0.0
 
 
 func _ready() -> void:
@@ -104,7 +107,9 @@ func _resolve_nodes() -> void:
 func _update_state() -> void:
 	var next_state := "idle"
 	var steer := _player.current_steer
-	if _player.is_airborne():
+	if _trick_active:
+		next_state = "trick_%s" % _trick_pose
+	elif _player.is_airborne():
 		next_state = "airborne"
 	elif _landing_timer > 0.0:
 		next_state = "landing"
@@ -159,6 +164,14 @@ func _build_pose() -> void:
 			_build_air_pose()
 		"landing":
 			_build_landing_pose()
+		"trick_ollie":
+			_build_trick_ollie_pose()
+		"trick_flip":
+			_build_trick_flip_pose()
+		"trick_shove":
+			_build_trick_shove_pose()
+		"trick_spin_180":
+			_build_trick_spin_pose()
 		_:
 			_build_idle_pose(breath)
 
@@ -308,6 +321,85 @@ func _build_air_pose() -> void:
 	_add_rotation("LowerArm.R", 0.16, 0.0, -0.12)
 
 
+func _build_trick_ollie_pose() -> void:
+	var tuck := sin(_trick_progress * PI)
+	_add_component("_hips_y", -0.075 * tuck)
+	_add_rotation("Hips", -0.10 * tuck, 0.0, 0.0)
+	_add_rotation("Spine", -0.08 * tuck, 0.0, 0.0)
+	_add_rotation("Chest", -0.05 * tuck, 0.0, 0.0)
+	_add_rotation("Head", 0.10 * tuck, 0.0, 0.0)
+	_add_rotation("Thigh.L", -0.42 * tuck, 0.0, 0.06)
+	_add_rotation("Thigh.R", -0.36 * tuck, 0.0, -0.06)
+	_add_rotation("Shin.L", 0.62 * tuck, 0.0, 0.0)
+	_add_rotation("Shin.R", 0.54 * tuck, 0.0, 0.0)
+	_add_rotation("Foot.L", -0.22 * tuck, 0.0, 0.0)
+	_add_rotation("Foot.R", -0.20 * tuck, 0.0, 0.0)
+	_add_rotation("UpperArm.L", -0.10 * tuck, 0.0, -0.45 * tuck)
+	_add_rotation("UpperArm.R", -0.10 * tuck, 0.0, 0.45 * tuck)
+	_add_rotation("LowerArm.L", 0.22 * tuck, 0.0, 0.10 * tuck)
+	_add_rotation("LowerArm.R", 0.22 * tuck, 0.0, -0.10 * tuck)
+
+
+func _build_trick_flip_pose() -> void:
+	var flick := sin(_trick_progress * PI)
+	var peak := sin(clampf(_trick_progress * 1.2, 0.0, 1.0) * PI)
+	_add_component("_hips_y", -0.055 * flick)
+	_add_rotation("Hips", -0.10 * flick, 0.08 * flick, 0.05 * flick)
+	_add_rotation("Spine", -0.06 * flick, -0.04 * flick, -0.08 * flick)
+	_add_rotation("Chest", -0.04 * flick, -0.10 * flick, -0.10 * flick)
+	_add_rotation("Head", 0.08 * flick, 0.12 * flick, 0.0)
+	# Kaki belakang menyapu untuk memutar papan.
+	_add_rotation("Thigh.R", -0.18 * peak, -0.18 * peak, -0.10 * peak)
+	_add_rotation("Shin.R", 0.38 * peak, 0.0, 0.0)
+	_add_rotation("Foot.R", -0.28 * peak, -0.16 * peak, 0.0)
+	_add_rotation("Thigh.L", -0.30 * flick, 0.0, 0.05)
+	_add_rotation("Shin.L", 0.50 * flick, 0.0, 0.0)
+	_add_rotation("Foot.L", -0.18 * flick, 0.0, 0.0)
+	_add_rotation("UpperArm.L", -0.06 * flick, 0.0, -0.55 * flick)
+	_add_rotation("UpperArm.R", -0.06 * flick, 0.0, 0.55 * flick)
+	_add_rotation("LowerArm.L", 0.20 * flick, 0.0, 0.08)
+	_add_rotation("LowerArm.R", 0.20 * flick, 0.0, -0.08)
+
+
+func _build_trick_shove_pose() -> void:
+	var twist := sin(_trick_progress * PI)
+	_add_component("_hips_y", -0.05 * twist)
+	_add_rotation("Hips", -0.05 * twist, 0.22 * twist, 0.0)
+	_add_rotation("Spine", -0.03 * twist, -0.16 * twist, 0.0)
+	_add_rotation("Chest", -0.02 * twist, -0.20 * twist, 0.0)
+	_add_rotation("Neck", 0.0, 0.12 * twist, 0.0)
+	_add_rotation("Head", 0.04 * twist, 0.24 * twist, 0.0)
+	_add_rotation("Thigh.L", -0.22 * twist, 0.04, 0.04)
+	_add_rotation("Thigh.R", -0.18 * twist, -0.04, -0.04)
+	_add_rotation("Shin.L", 0.38 * twist, 0.0, 0.0)
+	_add_rotation("Shin.R", 0.34 * twist, 0.0, 0.0)
+	_add_rotation("Foot.L", -0.14 * twist, 0.0, 0.0)
+	_add_rotation("Foot.R", -0.14 * twist, 0.0, 0.0)
+	_add_rotation("UpperArm.L", 0.0, -0.12 * twist, -0.50 * twist)
+	_add_rotation("UpperArm.R", 0.0, -0.12 * twist, 0.50 * twist)
+	_add_rotation("LowerArm.L", 0.18 * twist, 0.0, 0.10)
+	_add_rotation("LowerArm.R", 0.18 * twist, 0.0, -0.10)
+
+
+func _build_trick_spin_pose() -> void:
+	var spin := sin(_trick_progress * PI)
+	_add_component("_hips_y", -0.06 * spin)
+	_add_rotation("Hips", -0.08 * spin, 0.16 * spin, -0.10 * spin)
+	_add_rotation("Spine", -0.05 * spin, -0.10 * spin, -0.10 * spin)
+	_add_rotation("Chest", -0.03 * spin, -0.14 * spin, -0.12 * spin)
+	_add_rotation("Head", 0.08 * spin, 0.30 * spin, 0.0)
+	_add_rotation("Thigh.L", -0.28 * spin, 0.0, 0.06)
+	_add_rotation("Thigh.R", -0.24 * spin, 0.0, -0.06)
+	_add_rotation("Shin.L", 0.46 * spin, 0.0, 0.0)
+	_add_rotation("Shin.R", 0.42 * spin, 0.0, 0.0)
+	_add_rotation("Foot.L", -0.18 * spin, 0.0, 0.0)
+	_add_rotation("Foot.R", -0.18 * spin, 0.0, 0.0)
+	_add_rotation("UpperArm.L", -0.12 * spin, 0.0, -0.60 * spin)
+	_add_rotation("UpperArm.R", -0.12 * spin, 0.0, 0.60 * spin)
+	_add_rotation("LowerArm.L", 0.26 * spin, 0.0, 0.14)
+	_add_rotation("LowerArm.R", 0.26 * spin, 0.0, -0.14)
+
+
 func _build_landing_pose() -> void:
 	var compression := clampf(
 		_landing_timer / maxf(landing_pose_duration, 0.001), 0.0, 1.0)
@@ -403,7 +495,27 @@ func get_debug_state() -> Dictionary:
 		"push_timer": _push_timer,
 		"landing_timer": _landing_timer,
 		"steer": _player.current_steer if _player != null else 0.0,
+		"trick_active": _trick_active,
+		"trick_pose": _trick_pose,
+		"trick_progress": _trick_progress,
 	}
+
+
+func set_trick_state(active: bool, pose: String, progress: float) -> void:
+	_trick_active = active
+	_trick_pose = pose
+	_trick_progress = clampf(progress, 0.0, 1.0)
+
+
+func sync_from_rig() -> void:
+	## Menyelaraskan cache rotasi animator dengan pose rig saat ini, dipakai
+	## setelah FallRagdoll menggerakkan joint secara langsung.
+	for joint_name in _joints:
+		var joint := _joints[joint_name] as Node3D
+		if joint != null:
+			_current_rotations[joint_name] = joint.rotation
+	if _joints.has("Hips"):
+		_current_hips_position = (_joints["Hips"] as Node3D).position
 
 
 func set_animation_enabled(enabled: bool) -> void:

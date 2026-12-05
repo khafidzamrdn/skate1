@@ -15,6 +15,7 @@ extends CharacterBody3D
 signal push_started(speed: float)
 signal landed(impact_speed: float)
 signal ground_state_changed(grounded: bool)
+signal reset_completed
 
 const DEFAULT_CONFIG_PATH := "res://resources/skateboard/skateboard_config_default.tres"
 const GROUP_NAME := "skateboard_player"
@@ -37,6 +38,7 @@ var push_cooldown := 0.0
 var is_pushing := false
 var brake_active := false
 var prep_active := false
+var movement_frozen := false
 
 var _push_timer := 0.0
 var _push_target := 0.0
@@ -44,6 +46,7 @@ var _visual_basis := Basis.IDENTITY
 var _visual_normal := Vector3.UP
 var _start_transform := Transform3D.IDENTITY
 var _last_grounded := false
+var _launch_grace := 0
 var _test_push := false
 var _test_brake := false
 var _test_steer := 0.0
@@ -109,9 +112,19 @@ func _physics_process(delta: float) -> void:
 		reset_player()
 		return
 
+	if movement_frozen:
+		velocity = Vector3.ZERO
+		speed = 0.0
+		is_pushing = false
+		_update_visual(delta)
+		return
+
 	push_cooldown = maxf(0.0, push_cooldown - delta)
 	var previous_velocity := velocity
 	var grounded := ground_detection != null and ground_detection.is_grounded
+	if _launch_grace > 0:
+		grounded = false
+		_launch_grace -= 1
 
 	if grounded:
 		_step_grounded(push_held, brake_held, steer_input, delta)
@@ -277,6 +290,41 @@ func _update_visual(delta: float) -> void:
 		visual.global_transform = visual_transform
 
 
+func launch(vertical_speed: float, forward_boost := 0.0) -> void:
+	## Dipakai TrickController untuk pop/ollie. Fisika horizontal tetap milik
+	## controller ini; hanya kecepatan vertikal dan dorongan kecil yang diubah.
+	if movement_frozen:
+		return
+	speed = clampf(speed + forward_boost, 0.0, config.max_roll_speed * 1.05)
+	velocity = heading * speed
+	velocity.y = maxf(velocity.y, vertical_speed)
+	_launch_grace = 2
+
+
+func freeze_movement(frozen: bool) -> void:
+	## Menahan pemain selama fall/recovery tanpa mematikan seluruh proses fisika.
+	movement_frozen = frozen
+	if frozen:
+		velocity = Vector3.ZERO
+		speed = 0.0
+		current_steer = 0.0
+		is_pushing = false
+		brake_active = false
+		prep_active = false
+		_launch_grace = 0
+	else:
+		_launch_grace = 0
+		if ground_detection != null:
+			ground_detection.reset_state()
+
+
+func restore_visual_basis() -> void:
+	_update_root_yaw()
+	_visual_basis = global_transform.basis.orthonormalized()
+	_visual_normal = Vector3.UP
+	_update_visual(1.0)
+
+
 func reset_player() -> void:
 	global_transform = _start_transform
 	velocity = Vector3.ZERO
@@ -286,6 +334,8 @@ func reset_player() -> void:
 	is_pushing = false
 	brake_active = false
 	prep_active = false
+	movement_frozen = false
+	_launch_grace = 0
 	_push_timer = 0.0
 	_push_target = 0.0
 	_last_grounded = false
@@ -303,6 +353,7 @@ func reset_player() -> void:
 		visual_transform.basis = _visual_basis
 		visual_transform.origin = global_position
 		visual.global_transform = visual_transform
+	reset_completed.emit()
 
 
 func set_test_controls(push: bool, brake: bool, steer: float,
@@ -351,6 +402,7 @@ func get_telemetry() -> Dictionary:
 		"braking": brake_active,
 		"prep": prep_active,
 		"airborne": not grounded,
+		"frozen": movement_frozen,
 	}
 
 

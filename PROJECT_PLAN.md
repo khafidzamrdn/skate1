@@ -4,8 +4,8 @@ Dokumen ini adalah acuan visi, ruang lingkup, dan urutan pengembangan Project
 Skate. Project dibangun dari nol; tidak memakai kode atau aset dari prototype
 repository lain. Perubahan besar pada arah proyek harus memperbarui dokumen ini.
 
-- **Status:** Tahap 3 — Animasi, kamera, mantel, dan kontrol Android
-- **Versi:** `0.4.0`
+- **Status:** Tahap 4 — Trik, collision, ragdoll, dan recovery
+- **Versi:** `0.5.0`
 - **Terakhir diperbarui:** 2026-12-05
 
 ## 1. Ringkasan
@@ -306,10 +306,14 @@ memengaruhi mode offline.
 | Kamera sinematik | Selesai (Tahap 3) |
 | Mantel dinamis | Selesai (Tahap 3) |
 | Kontrol touchscreen | Selesai (Tahap 3) |
+| Trik inti dan skor | Selesai (Tahap 4) |
+| Collision dan obstacle | Selesai (Tahap 4) |
+| Ragdoll dan recovery | Selesai (Tahap 4) |
+| Feedback trik | Selesai (Tahap 4) |
 | Dunia dan challenge | Belum |
 | Audio dan atmosfer | Belum |
 | Save dan progression | Belum |
-| Build Android | Belum |
+| Build Android | Tooling selesai (APK release Stage 1–4) |
 
 ## 8. Risiko dan keputusan terbuka
 

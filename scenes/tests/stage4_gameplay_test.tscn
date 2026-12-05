@@ -1,0 +1,204 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/skateboard_player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/camera/cinematic_camera.tscn" id="2_camera"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="3_touch"]
+[ext_resource type="Script" path="res://scripts/ui/stage4_debug_display.gd" id="4_debug"]
+[ext_resource type="Script" path="res://scripts/ui/trick_gesture_pad.gd" id="5_gesture"]
+[ext_resource type="Script" path="res://scripts/ui/trick_feedback_ui.gd" id="6_feedback"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_stage4"]
+sky_top_color = Color(0.30, 0.49, 0.76, 1)
+sky_horizon_color = Color(0.78, 0.83, 0.84, 1)
+ground_bottom_color = Color(0.17, 0.22, 0.19, 1)
+ground_horizon_color = Color(0.78, 0.83, 0.84, 1)
+
+[sub_resource type="Sky" id="Sky_stage4"]
+sky_material = SubResource("ProceduralSkyMaterial_stage4")
+
+[sub_resource type="Environment" id="Environment_stage4"]
+background_mode = 2
+sky = SubResource("Sky_stage4")
+ambient_light_source = 3
+ambient_light_energy = 0.68
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flat"]
+albedo_color = Color(0.42, 0.58, 0.37, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ramp"]
+albedo_color = Color(0.58, 0.57, 0.45, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_landing"]
+albedo_color = Color(0.50, 0.55, 0.42, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_obstacle"]
+albedo_color = Color(0.80, 0.46, 0.24, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+albedo_color = Color(0.55, 0.50, 0.45, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_flat"]
+size = Vector3(26, 1, 34)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_flat"]
+size = Vector3(26, 1, 34)
+
+[sub_resource type="BoxMesh" id="BoxMesh_small_ramp"]
+size = Vector3(7, 0.5, 7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_small_ramp"]
+size = Vector3(7, 0.5, 7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jump_ramp"]
+size = Vector3(10, 0.6, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jump_ramp"]
+size = Vector3(10, 0.6, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_landing"]
+size = Vector3(22, 1, 18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_landing"]
+size = Vector3(22, 1, 18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_obstacle"]
+size = Vector3(1.8, 0.34, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_obstacle"]
+size = Vector3(1.8, 0.34, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall"]
+size = Vector3(0.5, 2.4, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
+size = Vector3(0.5, 2.4, 6)
+
+[node name="Stage4GameplayTest" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_stage4")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.872665, -0.610865, 0)
+light_energy = 1.12
+shadow_enabled = true
+
+[node name="Track" type="Node3D" parent="."]
+
+[node name="FlatStart" type="StaticBody3D" parent="Track"]
+position = Vector3(0, -0.5, 14)
+
+[node name="Mesh" type="MeshInstance3D" parent="Track/FlatStart"]
+mesh = SubResource("BoxMesh_flat")
+material_override = SubResource("StandardMaterial3D_flat")
+
+[node name="Shape" type="CollisionShape3D" parent="Track/FlatStart"]
+shape = SubResource("BoxShape3D_flat")
+
+[node name="SmallRamp" type="StaticBody3D" parent="Track"]
+position = Vector3(-8, 0.18, 5)
+rotation = Vector3(0.105, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Track/SmallRamp"]
+mesh = SubResource("BoxMesh_small_ramp")
+material_override = SubResource("StandardMaterial3D_ramp")
+
+[node name="Shape" type="CollisionShape3D" parent="Track/SmallRamp"]
+shape = SubResource("BoxShape3D_small_ramp")
+
+[node name="JumpRamp" type="StaticBody3D" parent="Track"]
+position = Vector3(1, 0.56, 5)
+rotation = Vector3(0.245, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Track/JumpRamp"]
+mesh = SubResource("BoxMesh_jump_ramp")
+material_override = SubResource("StandardMaterial3D_ramp")
+
+[node name="Shape" type="CollisionShape3D" parent="Track/JumpRamp"]
+shape = SubResource("BoxShape3D_jump_ramp")
+
+[node name="LandingArea" type="StaticBody3D" parent="Track"]
+position = Vector3(0, -0.5, -12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Track/LandingArea"]
+mesh = SubResource("BoxMesh_landing")
+material_override = SubResource("StandardMaterial3D_landing")
+
+[node name="Shape" type="CollisionShape3D" parent="Track/LandingArea"]
+shape = SubResource("BoxShape3D_landing")
+
+[node name="Obstacle" type="StaticBody3D" parent="Track"]
+position = Vector3(5.2, 0.17, 10)
+
+[node name="Mesh" type="MeshInstance3D" parent="Track/Obstacle"]
+mesh = SubResource("BoxMesh_obstacle")
+material_override = SubResource("StandardMaterial3D_obstacle")
+
+[node name="Shape" type="CollisionShape3D" parent="Track/Obstacle"]
+shape = SubResource("BoxShape3D_obstacle")
+
+[node name="CollisionWall" type="StaticBody3D" parent="Track"]
+position = Vector3(3.8, 1.2, 1.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Track/CollisionWall"]
+mesh = SubResource("BoxMesh_wall")
+material_override = SubResource("StandardMaterial3D_wall")
+
+[node name="Shape" type="CollisionShape3D" parent="Track/CollisionWall"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector3(0, 0.082, 17)
+
+[node name="CinematicCamera" parent="." instance=ExtResource("2_camera")]
+position = Vector3(0, 3.2, 24)
+target_path = NodePath("../Player")
+
+[node name="TouchControls" parent="." instance=ExtResource("3_touch")]
+advanced_mode = true
+
+[node name="TrickUI" type="CanvasLayer" parent="."]
+layer = 9
+
+[node name="TrickGesturePad" type="Control" parent="TrickUI"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -218.0
+offset_right = 160.0
+offset_bottom = -42.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("5_gesture")
+
+[node name="TrickFeedback" type="CanvasLayer" parent="."]
+script = ExtResource("6_feedback")
+
+[node name="DebugUI" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="DebugLabel" type="Label" parent="DebugUI"]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 660.0
+offset_bottom = 370.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 17
+text = "PROJECT SKATE — STAGE 4"
+script = ExtResource("4_debug")
+player_path = NodePath("../../Player")
+trick_path = NodePath("../../Player/TrickController")
+animator_path = NodePath("../../Player/Visual/RiderAnimator")
+score_path = NodePath("../../Player/TrickScoreSystem")
+ragdoll_path = NodePath("../../Player/FallRagdoll")
+gesture_path = NodePath("../../TrickUI/TrickGesturePad")

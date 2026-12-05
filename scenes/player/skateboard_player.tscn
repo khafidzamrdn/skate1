@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/skateboard_controller.gd" id="1_controller"]
 [ext_resource type="Script" path="res://scripts/player/ground_detection.gd" id="2_ground"]
@@ -8,6 +8,9 @@
 [ext_resource type="Script" path="res://scripts/player/rider_animator.gd" id="6_animator"]
 [ext_resource type="Script" path="res://scripts/player/cape_controller.gd" id="7_cape"]
 [ext_resource type="Resource" path="res://resources/player/cape_config_default.tres" id="8_cape_config"]
+[ext_resource type="Script" path="res://scripts/tricks/trick_controller.gd" id="9_trick"]
+[ext_resource type="Script" path="res://scripts/player/fall_ragdoll.gd" id="10_ragdoll"]
+[ext_resource type="Script" path="res://scripts/tricks/trick_score_system.gd" id="11_score"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_board"]
 radius = 0.06
@@ -49,3 +52,12 @@ script = ExtResource("7_cape")
 player_path = NodePath("../..")
 character_path = NodePath("../Rider")
 config = ExtResource("8_cape_config")
+
+[node name="FallRagdoll" type="Node3D" parent="."]
+script = ExtResource("10_ragdoll")
+
+[node name="TrickScoreSystem" type="Node" parent="."]
+script = ExtResource("11_score")
+
+[node name="TrickController" type="Node" parent="."]
+script = ExtResource("9_trick")

@@ -1,0 +1,656 @@
+[gd_scene load_steps=62 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/challenge_manager.gd" id="1_manager"]
+[ext_resource type="Script" path="res://scripts/world/spot_challenge.gd" id="2_spot"]
+[ext_resource type="Script" path="res://scripts/world/trick_challenge.gd" id="3_trick"]
+[ext_resource type="Script" path="res://scripts/world/collectible.gd" id="4_collectible"]
+[ext_resource type="Script" path="res://scripts/world/checkpoint.gd" id="5_checkpoint"]
+[ext_resource type="Resource" path="res://resources/challenges/spot_plaza_run.tres" id="6_spot_def"]
+[ext_resource type="Resource" path="res://resources/challenges/trick_funbox_line.tres" id="7_trick_def"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_park"]
+sky_top_color = Color(0.30, 0.49, 0.76, 1)
+sky_horizon_color = Color(0.80, 0.84, 0.82, 1)
+ground_bottom_color = Color(0.17, 0.24, 0.19, 1)
+ground_horizon_color = Color(0.80, 0.84, 0.82, 1)
+
+[sub_resource type="Sky" id="Sky_park"]
+sky_material = SubResource("ProceduralSkyMaterial_park")
+
+[sub_resource type="Environment" id="Environment_park"]
+background_mode = 2
+sky = SubResource("Sky_park")
+ambient_light_source = 3
+ambient_light_energy = 0.68
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grass"]
+albedo_color = Color(0.33, 0.50, 0.29, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plaza"]
+albedo_color = Color(0.55, 0.56, 0.52, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_runway"]
+albedo_color = Color(0.47, 0.50, 0.46, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ramp"]
+albedo_color = Color(0.61, 0.45, 0.28, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
+albedo_color = Color(0.43, 0.47, 0.51, 1)
+metallic = 0.5
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stone"]
+albedo_color = Color(0.47, 0.49, 0.46, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_foliage"]
+albedo_color = Color(0.25, 0.47, 0.28, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trunk"]
+albedo_color = Color(0.34, 0.25, 0.17, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_accent"]
+albedo_color = Color(0.86, 0.47, 0.23, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_target"]
+albedo_color = Color(0.36, 0.88, 0.96, 1)
+emission_enabled = true
+emission = Color(0.22, 0.75, 0.92, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_zone"]
+albedo_color = Color(0.96, 0.87, 0.46, 1)
+emission_enabled = true
+emission = Color(0.88, 0.72, 0.24, 1)
+emission_energy_multiplier = 1.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+size = Vector3(120, 1, 120)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(120, 1, 120)
+
+[sub_resource type="BoxMesh" id="BoxMesh_plaza"]
+size = Vector3(34, 1, 24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_plaza"]
+size = Vector3(34, 1, 24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_runway"]
+size = Vector3(12, 1, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_runway"]
+size = Vector3(12, 1, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kicker"]
+size = Vector3(8, 0.4, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kicker"]
+size = Vector3(8, 0.4, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_deck"]
+size = Vector3(10, 1, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_deck"]
+size = Vector3(10, 1, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_down"]
+size = Vector3(8, 0.4, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_down"]
+size = Vector3(8, 0.4, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rail"]
+size = Vector3(0.16, 0.12, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rail"]
+size = Vector3(0.16, 0.12, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_post"]
+size = Vector3(0.11, 0.9, 0.11)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_post"]
+size = Vector3(0.11, 0.9, 0.11)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bank"]
+size = Vector3(7, 0.4, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bank"]
+size = Vector3(7, 0.4, 12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pillar"]
+size = Vector3(0.6, 4.0, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pillar"]
+size = Vector3(0.6, 4.0, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_beam"]
+size = Vector3(11.6, 0.6, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_beam"]
+size = Vector3(11.6, 0.6, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall"]
+size = Vector3(0.5, 1.1, 24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
+size = Vector3(0.5, 1.1, 24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_backwall"]
+size = Vector3(34, 1.1, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_backwall"]
+size = Vector3(34, 1.1, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tower_base"]
+size = Vector3(2.2, 0.5, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tower_base"]
+size = Vector3(2.2, 0.5, 2.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tower_column"]
+size = Vector3(0.55, 5.0, 0.55)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tower_column"]
+size = Vector3(0.55, 5.0, 0.55)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tower_platform"]
+size = Vector3(2.4, 0.35, 2.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tower_platform"]
+size = Vector3(2.4, 0.35, 2.4)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_trunk"]
+top_radius = 0.13
+bottom_radius = 0.19
+height = 1.7
+radial_segments = 7
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pole"]
+top_radius = 0.12
+bottom_radius = 0.16
+height = 1.7
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_foliage"]
+top_radius = 0.0
+bottom_radius = 1.5
+height = 3.4
+radial_segments = 7
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_foliage_top"]
+top_radius = 0.0
+bottom_radius = 1.05
+height = 2.3
+radial_segments = 7
+
+[sub_resource type="SphereMesh" id="SphereMesh_rock"]
+radius = 0.8
+height = 1.1
+
+[sub_resource type="TorusMesh" id="TorusMesh_target"]
+inner_radius = 2.0
+outer_radius = 2.2
+rings = 24
+ring_segments = 8
+
+[sub_resource type="TorusMesh" id="TorusMesh_zone"]
+inner_radius = 2.1
+outer_radius = 2.35
+rings = 24
+ring_segments = 8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_target"]
+radius = 2.2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
+radius = 2.4
+
+[node name="Skatepark01" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_park")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.872665, -0.610865, 0)
+light_energy = 1.12
+shadow_enabled = true
+
+[node name="Geometry" type="Node3D" parent="."]
+
+[node name="Ground" type="StaticBody3D" parent="Geometry"]
+position = Vector3(0, -0.52, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Ground"]
+mesh = SubResource("BoxMesh_ground")
+material_override = SubResource("StandardMaterial3D_grass")
+
+[node name="Shape" type="CollisionShape3D" parent="Geometry/Ground"]
+shape = SubResource("BoxShape3D_ground")
+
+[node name="EntryPlaza" type="StaticBody3D" parent="Geometry"]
+position = Vector3(0, -0.5, 24)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/EntryPlaza"]
+mesh = SubResource("BoxMesh_plaza")
+material_override = SubResource("StandardMaterial3D_plaza")
+
+[node name="Shape" type="CollisionShape3D" parent="Geometry/EntryPlaza"]
+shape = SubResource("BoxShape3D_plaza")
+
+[node name="Runway" type="StaticBody3D" parent="Geometry"]
+position = Vector3(0, -0.5, 2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Runway"]
+mesh = SubResource("BoxMesh_runway")
+material_override = SubResource("StandardMaterial3D_runway")
+
+[node name="Shape" type="CollisionShape3D" parent="Geometry/Runway"]
+shape = SubResource("BoxShape3D_runway")
+
+[node name="KickerRamp" type="StaticBody3D" parent="Geometry"]
+position = Vector3(0, 0.22, 8.4)
+rotation = Vector3(0.16, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/KickerRamp"]
+mesh = SubResource("BoxMesh_kicker")
+material_override = SubResource("StandardMaterial3D_ramp")
+
+[node name="Shape" type="CollisionShape3D" parent="Geometry/KickerRamp"]
+shape = SubResource("BoxShape3D_kicker")
+
+[node name="FunboxDeck" type="StaticBody3D" parent="Geometry"]
+position = Vector3(0, 0.3, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/FunboxDeck"]
+mesh = SubResource("BoxMesh_deck")
+material_override = SubResource("StandardMaterial3D_plaza")
+
+[node name="Shape" type="CollisionShape3D" parent="Geometry/FunboxDeck"]
+shape = SubResource("BoxShape3D_deck")
+
+[node name="FunboxDown" type="StaticBody3D" parent="Geometry"]
+position = Vector3(0, 0.3, -6.5)
+rotation = Vector3(-0.16, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/FunboxDown"]
+mesh = SubResource("BoxMesh_down")
+material_override = SubResource("StandardMaterial3D_ramp")
+
+[node name="Shape" type="CollisionShape3D" parent="Geometry/FunboxDown"]
+shape = SubResource("BoxShape3D_down")
+
+[node name="Rail" type="StaticBody3D" parent="Geometry"]
+position = Vector3(7, 0.95, 16)
+
+[node name="RailBar" type="MeshInstance3D" parent="Geometry/Rail"]
+mesh = SubResource("BoxMesh_rail")
+material_override = SubResource("StandardMaterial3D_metal")
+
+[node name="RailBarShape" type="CollisionShape3D" parent="Geometry/Rail"]
+shape = SubResource("BoxShape3D_rail")
+
+[node name="PostA" type="MeshInstance3D" parent="Geometry/Rail"]
+position = Vector3(0, -0.45, -3.2)
+mesh = SubResource("BoxMesh_post")
+material_override = SubResource("StandardMaterial3D_metal")
+
+[node name="PostAShape" type="CollisionShape3D" parent="Geometry/Rail"]
+position = Vector3(0, -0.45, -3.2)
+shape = SubResource("BoxShape3D_post")
+
+[node name="PostB" type="MeshInstance3D" parent="Geometry/Rail"]
+position = Vector3(0, -0.45, 3.2)
+mesh = SubResource("BoxMesh_post")
+material_override = SubResource("StandardMaterial3D_metal")
+
+[node name="PostBShape" type="CollisionShape3D" parent="Geometry/Rail"]
+position = Vector3(0, -0.45, 3.2)
+shape = SubResource("BoxShape3D_post")
+
+[node name="LeftBank" type="StaticBody3D" parent="Geometry"]
+position = Vector3(-9, 1.0, 14)
+rotation = Vector3(0, 0, -0.45)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/LeftBank"]
+mesh = SubResource("BoxMesh_bank")
+material_override = SubResource("StandardMaterial3D_ramp")
+
+[node name="Shape" type="CollisionShape3D" parent="Geometry/LeftBank"]
+shape = SubResource("BoxShape3D_bank")
+
+[node name="RightBank" type="StaticBody3D" parent="Geometry"]
+position = Vector3(9, 1.0, 14)
+rotation = Vector3(0, 0, 0.45)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/RightBank"]
+mesh = SubResource("BoxMesh_bank")
+material_override = SubResource("StandardMaterial3D_ramp")
+
+[node name="Shape" type="CollisionShape3D" parent="Geometry/RightBank"]
+shape = SubResource("BoxShape3D_bank")
+
+[node name="WestWall" type="StaticBody3D" parent="Geometry"]
+position = Vector3(-17.2, 0.55, 24)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/WestWall"]
+mesh = SubResource("BoxMesh_wall")
+material_override = SubResource("StandardMaterial3D_stone")
+
+[node name="Shape" type="CollisionShape3D" parent="Geometry/WestWall"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="EastWall" type="StaticBody3D" parent="Geometry"]
+position = Vector3(17.2, 0.55, 24)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/EastWall"]
+mesh = SubResource("BoxMesh_wall")
+material_override = SubResource("StandardMaterial3D_stone")
+
+[node name="Shape" type="CollisionShape3D" parent="Geometry/EastWall"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="BackWall" type="StaticBody3D" parent="Geometry"]
+position = Vector3(0, 0.55, 36.2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/BackWall"]
+mesh = SubResource("BoxMesh_backwall")
+material_override = SubResource("StandardMaterial3D_stone")
+
+[node name="Shape" type="CollisionShape3D" parent="Geometry/BackWall"]
+shape = SubResource("BoxShape3D_backwall")
+
+[node name="Landmarks" type="Node3D" parent="."]
+
+[node name="Arch" type="StaticBody3D" parent="Landmarks"]
+position = Vector3(0, 0, 31)
+
+[node name="PillarLeft" type="MeshInstance3D" parent="Landmarks/Arch"]
+position = Vector3(-5.5, 2, 0)
+mesh = SubResource("BoxMesh_pillar")
+material_override = SubResource("StandardMaterial3D_accent")
+
+[node name="PillarLeftShape" type="CollisionShape3D" parent="Landmarks/Arch"]
+position = Vector3(-5.5, 2, 0)
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="PillarRight" type="MeshInstance3D" parent="Landmarks/Arch"]
+position = Vector3(5.5, 2, 0)
+mesh = SubResource("BoxMesh_pillar")
+material_override = SubResource("StandardMaterial3D_accent")
+
+[node name="PillarRightShape" type="CollisionShape3D" parent="Landmarks/Arch"]
+position = Vector3(5.5, 2, 0)
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="Beam" type="MeshInstance3D" parent="Landmarks/Arch"]
+position = Vector3(0, 4.2, 0)
+mesh = SubResource("BoxMesh_beam")
+material_override = SubResource("StandardMaterial3D_accent")
+
+[node name="BeamShape" type="CollisionShape3D" parent="Landmarks/Arch"]
+position = Vector3(0, 4.2, 0)
+shape = SubResource("BoxShape3D_beam")
+
+[node name="Tower" type="StaticBody3D" parent="Landmarks"]
+position = Vector3(14.2, 0, 24)
+
+[node name="Base" type="MeshInstance3D" parent="Landmarks/Tower"]
+position = Vector3(0, 0.25, 0)
+mesh = SubResource("BoxMesh_tower_base")
+material_override = SubResource("StandardMaterial3D_stone")
+
+[node name="BaseShape" type="CollisionShape3D" parent="Landmarks/Tower"]
+position = Vector3(0, 0.25, 0)
+shape = SubResource("BoxShape3D_tower_base")
+
+[node name="Column" type="MeshInstance3D" parent="Landmarks/Tower"]
+position = Vector3(0, 2.9, 0)
+mesh = SubResource("BoxMesh_tower_column")
+material_override = SubResource("StandardMaterial3D_metal")
+
+[node name="ColumnShape" type="CollisionShape3D" parent="Landmarks/Tower"]
+position = Vector3(0, 2.9, 0)
+shape = SubResource("BoxShape3D_tower_column")
+
+[node name="Platform" type="MeshInstance3D" parent="Landmarks/Tower"]
+position = Vector3(0, 5.5, 0)
+mesh = SubResource("BoxMesh_tower_platform")
+material_override = SubResource("StandardMaterial3D_ramp")
+
+[node name="PlatformShape" type="CollisionShape3D" parent="Landmarks/Tower"]
+position = Vector3(0, 5.5, 0)
+shape = SubResource("BoxShape3D_tower_platform")
+
+[node name="Roof" type="MeshInstance3D" parent="Landmarks/Tower"]
+position = Vector3(0, 7.2, 0)
+mesh = SubResource("CylinderMesh_foliage")
+material_override = SubResource("StandardMaterial3D_accent")
+
+[node name="TreeA" type="Node3D" parent="Landmarks"]
+position = Vector3(-14, 0, 30)
+
+[node name="Trunk" type="MeshInstance3D" parent="Landmarks/TreeA"]
+position = Vector3(0, 0.85, 0)
+mesh = SubResource("CylinderMesh_trunk")
+material_override = SubResource("StandardMaterial3D_trunk")
+
+[node name="Foliage" type="MeshInstance3D" parent="Landmarks/TreeA"]
+position = Vector3(0, 2.9, 0)
+mesh = SubResource("CylinderMesh_foliage")
+material_override = SubResource("StandardMaterial3D_foliage")
+
+[node name="FoliageTop" type="MeshInstance3D" parent="Landmarks/TreeA"]
+position = Vector3(0, 4.6, 0)
+mesh = SubResource("CylinderMesh_foliage_top")
+material_override = SubResource("StandardMaterial3D_foliage")
+
+[node name="TreeB" type="Node3D" parent="Landmarks"]
+position = Vector3(14, 0, 31)
+
+[node name="Trunk" type="MeshInstance3D" parent="Landmarks/TreeB"]
+position = Vector3(0, 0.85, 0)
+mesh = SubResource("CylinderMesh_trunk")
+material_override = SubResource("StandardMaterial3D_trunk")
+
+[node name="Foliage" type="MeshInstance3D" parent="Landmarks/TreeB"]
+position = Vector3(0, 2.9, 0)
+mesh = SubResource("CylinderMesh_foliage")
+material_override = SubResource("StandardMaterial3D_foliage")
+
+[node name="FoliageTop" type="MeshInstance3D" parent="Landmarks/TreeB"]
+position = Vector3(0, 4.6, 0)
+mesh = SubResource("CylinderMesh_foliage_top")
+material_override = SubResource("StandardMaterial3D_foliage")
+
+[node name="TreeC" type="Node3D" parent="Landmarks"]
+position = Vector3(-15, 0, 18)
+
+[node name="Trunk" type="MeshInstance3D" parent="Landmarks/TreeC"]
+position = Vector3(0, 0.85, 0)
+mesh = SubResource("CylinderMesh_trunk")
+material_override = SubResource("StandardMaterial3D_trunk")
+
+[node name="Foliage" type="MeshInstance3D" parent="Landmarks/TreeC"]
+position = Vector3(0, 2.9, 0)
+mesh = SubResource("CylinderMesh_foliage")
+material_override = SubResource("StandardMaterial3D_foliage")
+
+[node name="FoliageTop" type="MeshInstance3D" parent="Landmarks/TreeC"]
+position = Vector3(0, 4.6, 0)
+mesh = SubResource("CylinderMesh_foliage_top")
+material_override = SubResource("StandardMaterial3D_foliage")
+
+[node name="TreeD" type="Node3D" parent="Landmarks"]
+position = Vector3(15, 0, 9)
+
+[node name="Trunk" type="MeshInstance3D" parent="Landmarks/TreeD"]
+position = Vector3(0, 0.85, 0)
+mesh = SubResource("CylinderMesh_trunk")
+material_override = SubResource("StandardMaterial3D_trunk")
+
+[node name="Foliage" type="MeshInstance3D" parent="Landmarks/TreeD"]
+position = Vector3(0, 2.9, 0)
+mesh = SubResource("CylinderMesh_foliage")
+material_override = SubResource("StandardMaterial3D_foliage")
+
+[node name="FoliageTop" type="MeshInstance3D" parent="Landmarks/TreeD"]
+position = Vector3(0, 4.6, 0)
+mesh = SubResource("CylinderMesh_foliage_top")
+material_override = SubResource("StandardMaterial3D_foliage")
+
+[node name="RockA" type="MeshInstance3D" parent="Landmarks"]
+position = Vector3(-12, 0.25, 26)
+scale = Vector3(1.2, 0.7, 1.0)
+mesh = SubResource("SphereMesh_rock")
+material_override = SubResource("StandardMaterial3D_stone")
+
+[node name="RockB" type="MeshInstance3D" parent="Landmarks"]
+position = Vector3(12, 0.3, 7)
+scale = Vector3(1.0, 0.6, 1.3)
+mesh = SubResource("SphereMesh_rock")
+material_override = SubResource("StandardMaterial3D_stone")
+
+[node name="RockC" type="MeshInstance3D" parent="Landmarks"]
+position = Vector3(0, 0.2, -11)
+scale = Vector3(1.4, 0.5, 1.1)
+mesh = SubResource("SphereMesh_rock")
+material_override = SubResource("StandardMaterial3D_stone")
+
+[node name="ChallengeTargets" type="Node3D" parent="."]
+
+[node name="ArchTarget" type="Area3D" parent="ChallengeTargets"]
+position = Vector3(0, 1.1, 26.5)
+collision_layer = 0
+collision_mask = 2
+monitoring = true
+
+[node name="Ring" type="MeshInstance3D" parent="ChallengeTargets/ArchTarget"]
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("TorusMesh_target")
+material_override = SubResource("StandardMaterial3D_target")
+
+[node name="Shape" type="CollisionShape3D" parent="ChallengeTargets/ArchTarget"]
+shape = SubResource("SphereShape3D_target")
+
+[node name="RailTarget" type="Area3D" parent="ChallengeTargets"]
+position = Vector3(7, 1.2, 16)
+collision_layer = 0
+collision_mask = 2
+monitoring = true
+
+[node name="Ring" type="MeshInstance3D" parent="ChallengeTargets/RailTarget"]
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("TorusMesh_target")
+material_override = SubResource("StandardMaterial3D_target")
+
+[node name="Shape" type="CollisionShape3D" parent="ChallengeTargets/RailTarget"]
+shape = SubResource("SphereShape3D_target")
+
+[node name="FunboxTarget" type="Area3D" parent="ChallengeTargets"]
+position = Vector3(0, 1.5, 0)
+collision_layer = 0
+collision_mask = 2
+monitoring = true
+
+[node name="Ring" type="MeshInstance3D" parent="ChallengeTargets/FunboxTarget"]
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("TorusMesh_target")
+material_override = SubResource("StandardMaterial3D_target")
+
+[node name="Shape" type="CollisionShape3D" parent="ChallengeTargets/FunboxTarget"]
+shape = SubResource("SphereShape3D_target")
+
+[node name="Challenges" type="Node3D" parent="."]
+
+[node name="SpotChallenge" type="Node3D" parent="Challenges"]
+script = ExtResource("2_spot")
+definition = ExtResource("6_spot_def")
+start_zone_path = NodePath("StartZone")
+target_paths = Array[NodePath]([NodePath("../../ChallengeTargets/ArchTarget"), NodePath("../../ChallengeTargets/RailTarget"), NodePath("../../ChallengeTargets/FunboxTarget")])
+
+[node name="StartZone" type="Area3D" parent="Challenges/SpotChallenge"]
+position = Vector3(0, 1.0, 31.5)
+collision_layer = 0
+collision_mask = 2
+monitoring = true
+
+[node name="Ring" type="MeshInstance3D" parent="Challenges/SpotChallenge/StartZone"]
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("TorusMesh_zone")
+material_override = SubResource("StandardMaterial3D_zone")
+
+[node name="Shape" type="CollisionShape3D" parent="Challenges/SpotChallenge/StartZone"]
+shape = SubResource("SphereShape3D_zone")
+
+[node name="TrickChallenge" type="Node3D" parent="Challenges"]
+script = ExtResource("3_trick")
+definition = ExtResource("7_trick_def")
+start_zone_path = NodePath("StartZone")
+
+[node name="StartZone" type="Area3D" parent="Challenges/TrickChallenge"]
+position = Vector3(0, 1.1, 11.5)
+collision_layer = 0
+collision_mask = 2
+monitoring = true
+
+[node name="Ring" type="MeshInstance3D" parent="Challenges/TrickChallenge/StartZone"]
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("TorusMesh_zone")
+material_override = SubResource("StandardMaterial3D_zone")
+
+[node name="Shape" type="CollisionShape3D" parent="Challenges/TrickChallenge/StartZone"]
+shape = SubResource("SphereShape3D_zone")
+
+[node name="Collectibles" type="Node3D" parent="."]
+
+[node name="ShardArch" type="Area3D" parent="Collectibles"]
+position = Vector3(5.5, 0.9, 29)
+script = ExtResource("4_collectible")
+
+[node name="ShardPlaza" type="Area3D" parent="Collectibles"]
+position = Vector3(-5.5, 0.9, 22)
+script = ExtResource("4_collectible")
+
+[node name="ShardRail" type="Area3D" parent="Collectibles"]
+position = Vector3(7, 0.9, 16)
+script = ExtResource("4_collectible")
+
+[node name="ShardBank" type="Area3D" parent="Collectibles"]
+position = Vector3(-9.5, 1.4, 14)
+script = ExtResource("4_collectible")
+
+[node name="ShardFunbox" type="Area3D" parent="Collectibles"]
+position = Vector3(0, 1.5, 0)
+script = ExtResource("4_collectible")
+
+[node name="ShardRunout" type="Area3D" parent="Collectibles"]
+position = Vector3(0, 0.9, -7)
+script = ExtResource("4_collectible")
+
+[node name="Checkpoints" type="Node3D" parent="."]
+
+[node name="EntryCheckpoint" type="Area3D" parent="Checkpoints"]
+position = Vector3(0, 0.05, 30)
+script = ExtResource("5_checkpoint")
+display_name = "Plaza Gate"
+
+[node name="FunboxCheckpoint" type="Area3D" parent="Checkpoints"]
+position = Vector3(0, 0.85, 0)
+script = ExtResource("5_checkpoint")
+display_name = "Funbox Deck"
+
+[node name="SpawnPoint" type="Marker3D" parent="."]
+position = Vector3(0, 0.09, 34.5)
+
+[node name="ChallengeManager" type="Node" parent="."]
+script = ExtResource("1_manager")

@@ -26,9 +26,10 @@ res://
 │   ├── player/                # controller, fisika, animasi, mantel, config
 │   ├── skateboard/            # referensi komponen dan offset papan
 │   ├── camera/                # follow, collision, zoom, dan shake kamera
-│   ├── world/                 # streaming dan lingkungan
+│   ├── world/                 # challenge, collectible, checkpoint, streaming, dan lingkungan
 │   └── ui/                    # debug display dan kontrol touchscreen
 ├── resources/                 # resource konfigurasi (.tres)
+│   ├── challenges/            # definisi Spot/Trick Challenge
 │   ├── player/                # parameter mantel
 │   └── skateboard/            # parameter fisika papan
 ├── assets/                    # aset visual

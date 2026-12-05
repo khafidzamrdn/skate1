@@ -4,9 +4,9 @@ Dokumen ini adalah acuan visi, ruang lingkup, dan urutan pengembangan Project
 Skate. Project dibangun dari nol; tidak memakai kode atau aset dari prototype
 repository lain. Perubahan besar pada arah proyek harus memperbarui dokumen ini.
 
-- **Status:** Tahap 4 — Trik, collision, ragdoll, dan recovery
-- **Versi:** `0.5.0`
-- **Terakhir diperbarui:** 2026-12-05
+- **Status:** Tahap 5 — Skatepark pertama, challenge, collectible, dan checkpoint
+- **Versi:** `0.6.0`
+- **Terakhir diperbarui:** 2026-12-06
 
 ## 1. Ringkasan
 
@@ -310,10 +310,13 @@ memengaruhi mode offline.
 | Collision dan obstacle | Selesai (Tahap 4) |
 | Ragdoll dan recovery | Selesai (Tahap 4) |
 | Feedback trik | Selesai (Tahap 4) |
-| Dunia dan challenge | Belum |
+| Skatepark pertama | Selesai (Tahap 5) |
+| Spot dan Trick Challenge | Selesai (Tahap 5) |
+| Collectible dan checkpoint | Selesai (Tahap 5) |
+| Dunia open-world dan streaming | Belum |
 | Audio dan atmosfer | Belum |
 | Save dan progression | Belum |
-| Build Android | Tooling selesai (APK release Stage 1–4) |
+| Build Android | Tooling selesai; build Stage 5 belum diuji di perangkat |
 
 ## 8. Risiko dan keputusan terbuka
 

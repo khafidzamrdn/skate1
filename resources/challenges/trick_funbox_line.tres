@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChallengeDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/challenge_definition.gd" id="1_definition"]
+
+[resource]
+script = ExtResource("1_definition")
+id = &"funbox_line"
+display_name = "Funbox Line"
+description = "Land tricks worth 600 points around the funbox."
+kind = 1
+time_limit = 50.0
+target_score = 600
+reward_score = 400

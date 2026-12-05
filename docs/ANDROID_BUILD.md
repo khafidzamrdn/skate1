@@ -80,10 +80,10 @@ BOOT_SCENE=res://scenes/tests/stage4_gameplay_test.tscn \
 
 ## 4. Checklist setiap rilis
 
-1. Update versi di `project.godot` (`config/version`, mis. `0.5.0`).
+1. Update versi di `project.godot` (`config/version`, mis. `0.6.0`).
 2. Update `export_presets.cfg`:
-   - `version/name="0.5.0"`
-   - `version/code=5` (selalu naik)
+   - `version/name="0.6.0"`
+   - `version/code=6` (selalu naik)
 3. Jalankan test:
    ```bash
    godot --headless --path . --script res://tests/smoke_test.gd
@@ -95,10 +95,10 @@ BOOT_SCENE=res://scenes/tests/stage4_gameplay_test.tscn \
 5. Commit + push perubahan versi/kode.
 6. Buat tag dan GitHub Release, lampirkan APK:
    ```bash
-   git tag -a v0.5.0 -m "Project Skate v0.5.0"
-   git push origin v0.5.0
-   gh release create v0.5.0 build/project-skate-0.5.0.apk \
-     --title "Project Skate v0.5.0" --notes-file notes.md
+   git tag -a v0.6.0 -m "Project Skate v0.6.0"
+   git push origin v0.6.0
+   gh release create v0.6.0 build/project-skate-0.6.0.apk \
+     --title "Project Skate v0.6.0" --notes-file notes.md
    ```
 
 ## 5. Backup keystore

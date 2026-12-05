@@ -356,6 +356,15 @@ func reset_player() -> void:
 	reset_completed.emit()
 
 
+func set_spawn_transform(spawn: Transform3D) -> void:
+	## Dipakai checkpoint Tahap 5. Transform ini menjadi tujuan `reset_player()`.
+	_start_transform = spawn
+
+
+func get_spawn_transform() -> Transform3D:
+	return _start_transform
+
+
 func set_test_controls(push: bool, brake: bool, steer: float,
 		prep := false) -> void:
 	input_enabled = false

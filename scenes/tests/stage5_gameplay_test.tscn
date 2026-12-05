@@ -1,0 +1,67 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/maps/skatepark_01.tscn" id="1_map"]
+[ext_resource type="PackedScene" path="res://scenes/player/skateboard_player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/camera/cinematic_camera.tscn" id="3_camera"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="4_touch"]
+[ext_resource type="Script" path="res://scripts/ui/trick_gesture_pad.gd" id="5_gesture"]
+[ext_resource type="Script" path="res://scripts/ui/trick_feedback_ui.gd" id="6_feedback"]
+[ext_resource type="Script" path="res://scripts/ui/challenge_hud.gd" id="7_hud"]
+[ext_resource type="Script" path="res://scripts/ui/stage5_debug_display.gd" id="8_debug"]
+
+[node name="Stage5GameplayTest" type="Node3D"]
+
+[node name="Skatepark" parent="." instance=ExtResource("1_map")]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector3(0, 0.082, 34.5)
+
+[node name="CinematicCamera" parent="." instance=ExtResource("3_camera")]
+position = Vector3(0, 3.2, 42)
+target_path = NodePath("../Player")
+
+[node name="TouchControls" parent="." instance=ExtResource("4_touch")]
+advanced_mode = true
+
+[node name="TrickUI" type="CanvasLayer" parent="."]
+layer = 9
+
+[node name="TrickGesturePad" type="Control" parent="TrickUI"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -218.0
+offset_right = 160.0
+offset_bottom = -42.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("5_gesture")
+
+[node name="TrickFeedback" type="CanvasLayer" parent="."]
+script = ExtResource("6_feedback")
+
+[node name="ChallengeHUD" type="CanvasLayer" parent="."]
+script = ExtResource("7_hud")
+
+[node name="DebugUI" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="DebugLabel" type="Label" parent="DebugUI"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -352.0
+offset_right = 690.0
+offset_bottom = -18.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "PROJECT SKATE — STAGE 5"
+script = ExtResource("8_debug")
+player_path = NodePath("../../Player")
+manager_path = NodePath("../../Skatepark/ChallengeManager")
+score_path = NodePath("../../Player/TrickScoreSystem")
+animator_path = NodePath("../../Player/Visual/RiderAnimator")

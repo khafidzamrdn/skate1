@@ -14,18 +14,27 @@ res://
 ├── docs/                      # dokumentasi
 ├── scenes/                    # scene (.tscn)
 │   ├── core/                  # boot dan scene utama
-│   ├── characters/            # karakter dan papan
+│   ├── characters/            # karakter dan mantel
+│   ├── skateboard/            # papan dan komponennya
+│   ├── player/                # player lengkap dengan fisika
 │   ├── camera/                # rig kamera
 │   ├── maps/                  # peta dan area
+│   ├── tests/                 # scene uji/preview
 │   └── ui/                    # scene UI
 ├── scripts/                   # kode proyek (.gd)
 │   ├── core/                  # service dan bootstrap
-│   ├── player/                # pergerakan dan state pemain
+│   ├── player/                # controller, fisika, config, ground detection
+│   ├── skateboard/            # referensi komponen dan offset papan
 │   ├── camera/                # logika kamera
 │   ├── world/                 # streaming dan lingkungan
 │   └── ui/                    # logika UI
+├── resources/                 # resource konfigurasi (.tres)
+│   └── skateboard/            # parameter fisika papan
 ├── assets/                    # aset visual
 │   ├── characters/
+│   │   └── materials/
+│   ├── skateboard/
+│   │   └── materials/
 │   ├── environment/
 │   └── ui/
 ├── audio/
@@ -52,7 +61,7 @@ Jangan membuat folder baru yang belum dibutuhkan tahap saat ini.
 | Sinyal | `snake_case`, bentuk lampau | `landing_impact`, `state_changed` |
 | Konstanta | `UPPER_SNAKE_CASE` | `MAX_SPEED` |
 | Variabel privat | awalan `_` | `_current_speed` |
-| Material | `M_` | `M_board.mat` |
+| Material | `M_` | `M_board.tres` |
 | Tekstur | `T_` | `T_board_color.png` |
 | Mesh statis | `SM_` | `SM_ramp.glb` |
 | Mesh skeletal | `SK_` | `SK_character.glb` |
@@ -67,6 +76,7 @@ Nama root node pada scene mengikuti nama file dalam PascalCase.
 |---|---|---|
 | `scripts/core` | Bootstrap dan service lintas sistem | Berisi logika level |
 | `scripts/player` | Input gerak, state, fisika papan, trik | Mengatur UI atau audio global |
+| `scripts/skateboard` | Referensi komponen, offset, dan konfigurasi papan | Mengatur input atau state pemain |
 | `scripts/camera` | Follow, orbit, zoom, shake kamera | Mengubah state pemain |
 | `scripts/world` | Membangun area, collider, spawn, streaming | Menyimpan progres pemain |
 | `scripts/ui` | Menampilkan data dan input UI | Menjadi sumber kebenaran gameplay |

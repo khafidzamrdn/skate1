@@ -1,0 +1,37 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/skateboard_controller.gd" id="1_controller"]
+[ext_resource type="Script" path="res://scripts/player/ground_detection.gd" id="2_ground"]
+[ext_resource type="Resource" path="res://resources/skateboard/skateboard_config_default.tres" id="3_config"]
+[ext_resource type="PackedScene" path="res://scenes/skateboard/skateboard.tscn" id="4_board"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player_character.tscn" id="5_rider"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_board"]
+radius = 0.06
+height = 0.72
+
+[node name="SkateboardPlayer" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+floor_snap_length = 0.2
+floor_max_angle = 0.872665
+floor_stop_on_slope = false
+floor_constant_speed = false
+script = ExtResource("1_controller")
+config = ExtResource("3_config")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, -0.022, 0)
+rotation = Vector3(1.5708, 0, 0)
+shape = SubResource("CapsuleShape3D_board")
+
+[node name="GroundDetection" type="Node" parent="."]
+script = ExtResource("2_ground")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Skateboard" parent="Visual" instance=ExtResource("4_board")]
+
+[node name="Rider" parent="Visual" instance=ExtResource("5_rider")]
+position = Vector3(0, 0.09, 0)
+rotation = Vector3(0, -1.5708, 0)

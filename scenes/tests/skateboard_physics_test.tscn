@@ -1,0 +1,209 @@
+[gd_scene load_steps=28 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/skateboard_player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://scripts/ui/skateboard_debug_display.gd" id="2_debug"]
+[ext_resource type="Script" path="res://scripts/camera/debug_chase_camera.gd" id="3_camera"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_test"]
+sky_top_color = Color(0.35, 0.55, 0.78, 1)
+sky_horizon_color = Color(0.72, 0.79, 0.86, 1)
+ground_bottom_color = Color(0.2, 0.24, 0.22, 1)
+ground_horizon_color = Color(0.72, 0.79, 0.86, 1)
+
+[sub_resource type="Sky" id="Sky_test"]
+sky_material = SubResource("ProceduralSkyMaterial_test")
+
+[sub_resource type="Environment" id="Environment_test"]
+background_mode = 2
+sky = SubResource("Sky_test")
+ambient_light_source = 3
+ambient_light_energy = 0.6
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flat"]
+albedo_color = Color(0.42, 0.58, 0.36, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ramp"]
+albedo_color = Color(0.52, 0.55, 0.45, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plateau"]
+albedo_color = Color(0.46, 0.5, 0.4, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_side"]
+albedo_color = Color(0.44, 0.5, 0.6, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_obstacle"]
+albedo_color = Color(0.8, 0.42, 0.2, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_flat_start"]
+size = Vector3(12, 1, 22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uphill"]
+size = Vector3(12, 1, 10.198)
+
+[sub_resource type="BoxMesh" id="BoxMesh_plateau"]
+size = Vector3(12, 1, 7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_downhill"]
+size = Vector3(12, 1, 10.198)
+
+[sub_resource type="BoxMesh" id="BoxMesh_flat_end"]
+size = Vector3(12, 1, 15.097)
+
+[sub_resource type="BoxMesh" id="BoxMesh_connector"]
+size = Vector3(3.5, 1, 12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_side_slope"]
+size = Vector3(6, 1, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_obstacle"]
+size = Vector3(1.4, 0.18, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_flat_start"]
+size = Vector3(12, 1, 22)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uphill"]
+size = Vector3(12, 1, 10.198)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_plateau"]
+size = Vector3(12, 1, 7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_downhill"]
+size = Vector3(12, 1, 10.198)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_flat_end"]
+size = Vector3(12, 1, 15.097)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_connector"]
+size = Vector3(3.5, 1, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_side_slope"]
+size = Vector3(6, 1, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_obstacle"]
+size = Vector3(1.4, 0.18, 0.4)
+
+[node name="SkateboardPhysicsTest" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_test")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.872665, -0.610865, 0)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="Track" type="Node3D" parent="."]
+
+[node name="FlatStart" type="StaticBody3D" parent="Track"]
+position = Vector3(0, -0.5, -5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Track/FlatStart"]
+mesh = SubResource("BoxMesh_flat_start")
+material_override = SubResource("StandardMaterial3D_flat")
+
+[node name="Shape" type="CollisionShape3D" parent="Track/FlatStart"]
+shape = SubResource("BoxShape3D_flat_start")
+
+[node name="Uphill" type="StaticBody3D" parent="Track"]
+position = Vector3(0, 0.50971, -21.001)
+rotation = Vector3(0.197396, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Track/Uphill"]
+mesh = SubResource("BoxMesh_uphill")
+material_override = SubResource("StandardMaterial3D_ramp")
+
+[node name="Shape" type="CollisionShape3D" parent="Track/Uphill"]
+shape = SubResource("BoxShape3D_uphill")
+
+[node name="Plateau" type="StaticBody3D" parent="Track"]
+position = Vector3(0, 1.5, -29.403)
+
+[node name="Mesh" type="MeshInstance3D" parent="Track/Plateau"]
+mesh = SubResource("BoxMesh_plateau")
+material_override = SubResource("StandardMaterial3D_plateau")
+
+[node name="Shape" type="CollisionShape3D" parent="Track/Plateau"]
+shape = SubResource("BoxShape3D_plateau")
+
+[node name="Downhill" type="StaticBody3D" parent="Track"]
+position = Vector3(0, 0.50971, -37.805)
+rotation = Vector3(-0.197396, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Track/Downhill"]
+mesh = SubResource("BoxMesh_downhill")
+material_override = SubResource("StandardMaterial3D_ramp")
+
+[node name="Shape" type="CollisionShape3D" parent="Track/Downhill"]
+shape = SubResource("BoxShape3D_downhill")
+
+[node name="FlatEnd" type="StaticBody3D" parent="Track"]
+position = Vector3(0, -0.5, -50.4515)
+
+[node name="Mesh" type="MeshInstance3D" parent="Track/FlatEnd"]
+mesh = SubResource("BoxMesh_flat_end")
+material_override = SubResource("StandardMaterial3D_flat")
+
+[node name="Shape" type="CollisionShape3D" parent="Track/FlatEnd"]
+shape = SubResource("BoxShape3D_flat_end")
+
+[node name="SideConnector" type="StaticBody3D" parent="Track"]
+position = Vector3(7.75, -0.5, -4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Track/SideConnector"]
+mesh = SubResource("BoxMesh_connector")
+material_override = SubResource("StandardMaterial3D_flat")
+
+[node name="Shape" type="CollisionShape3D" parent="Track/SideConnector"]
+shape = SubResource("BoxShape3D_connector")
+
+[node name="SideSlope" type="StaticBody3D" parent="Track"]
+position = Vector3(12.33, -1.113, -4)
+rotation = Vector3(0, 0, -0.20944)
+
+[node name="Mesh" type="MeshInstance3D" parent="Track/SideSlope"]
+mesh = SubResource("BoxMesh_side_slope")
+material_override = SubResource("StandardMaterial3D_side")
+
+[node name="Shape" type="CollisionShape3D" parent="Track/SideSlope"]
+shape = SubResource("BoxShape3D_side_slope")
+
+[node name="Obstacle" type="StaticBody3D" parent="Track"]
+position = Vector3(3.5, 0.09, -8)
+
+[node name="Mesh" type="MeshInstance3D" parent="Track/Obstacle"]
+mesh = SubResource("BoxMesh_obstacle")
+material_override = SubResource("StandardMaterial3D_obstacle")
+
+[node name="Shape" type="CollisionShape3D" parent="Track/Obstacle"]
+shape = SubResource("BoxShape3D_obstacle")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector3(0, 0.082, -2)
+
+[node name="DebugCamera" type="Camera3D" parent="."]
+position = Vector3(0, 3.2, 4.5)
+current = true
+fov = 60.0
+script = ExtResource("3_camera")
+target_path = NodePath("../Player")
+
+[node name="DebugUI" type="CanvasLayer" parent="."]
+
+[node name="DebugLabel" type="Label" parent="DebugUI"]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 560.0
+offset_bottom = 300.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 18
+text = "SKATEBOARD PHYSICS TEST"
+script = ExtResource("2_debug")
+player_path = NodePath("../../Player")

@@ -1,0 +1,54 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/characters/player_character.tscn" id="1_character"]
+[ext_resource type="PackedScene" path="res://scenes/skateboard/skateboard.tscn" id="2_board"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_test"]
+sky_top_color = Color(0.35, 0.55, 0.78, 1)
+sky_horizon_color = Color(0.72, 0.79, 0.86, 1)
+ground_bottom_color = Color(0.2, 0.24, 0.22, 1)
+ground_horizon_color = Color(0.72, 0.79, 0.86, 1)
+
+[sub_resource type="Sky" id="Sky_test"]
+sky_material = SubResource("ProceduralSkyMaterial_test")
+
+[sub_resource type="Environment" id="Environment_test"]
+background_mode = 2
+sky = SubResource("Sky_test")
+ambient_light_source = 3
+ambient_light_energy = 0.6
+tonemap_mode = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_test_ground"]
+size = Vector2(12, 12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_test_ground"]
+albedo_color = Color(0.45, 0.62, 0.38, 1)
+roughness = 1.0
+
+[node name="CharacterBoardTest" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_test")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.872665, -0.610865, 0)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_test_ground")
+material_override = SubResource("StandardMaterial3D_test_ground")
+
+[node name="Skateboard" parent="." instance=ExtResource("2_board")]
+position = Vector3(0, 0.082, 0)
+
+[node name="PlayerCharacter" parent="." instance=ExtResource("1_character")]
+position = Vector3(0, 0.09, 0)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(2.6, 1.5, 2.6)
+rotation = Vector3(-0.1885, 0.785398, 0)
+current = true
+fov = 50.0

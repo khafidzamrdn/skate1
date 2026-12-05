@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="SkateboardConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/skateboard_config.gd" id="1_config"]
+
+[resource]
+script = ExtResource("1_config")
+max_push_speed = 10.0
+max_roll_speed = 18.0
+coast_friction = 0.35
+air_drag = 0.002
+stop_threshold = 0.05
+push_speed = 2.0
+push_acceleration = 16.0
+push_duration = 0.25
+push_cooldown = 0.55
+brake_deceleration = 7.0
+steer_rate_low_speed = 2.2
+steer_rate_high_speed = 0.9
+steer_response = 10.0
+carve_drag = 0.8
+max_lean_angle_degrees = 18.0
+gravity = 9.8
+slope_gravity_scale = 1.0
+floor_snap_length = 0.2
+floor_max_angle_degrees = 50.0
+surface_friction_default = 1.0
+air_steer_factor = 0.15
+landing_speed_retention = 0.97
+align_speed = 8.0
+lean_response = 6.0

@@ -4,8 +4,8 @@ Dokumen ini adalah acuan visi, ruang lingkup, dan urutan pengembangan Project
 Skate. Project dibangun dari nol; tidak memakai kode atau aset dari prototype
 repository lain. Perubahan besar pada arah proyek harus memperbarui dokumen ini.
 
-- **Status:** Tahap 0 — Foundation
-- **Versi:** `0.1.0`
+- **Status:** Tahap 2 — Fisika skateboard
+- **Versi:** `0.3.0`
 - **Terakhir diperbarui:** 2026-12-05
 
 ## 1. Ringkasan
@@ -152,9 +152,12 @@ poligon Android, dan dapat dipakai tahap fisika.
 **Deliverable:**
 
 - Push, brake, carve, momentum, dan pengaruh kemiringan.
-- Ollie, gravitasi, landing, dan recovery.
-- Collider papan yang sesuai dan stabil di ramp.
+- Gravitasi, ground detection, landing, dan stabilitas di ramp.
+- Collider papan yang sesuai dan stabil di permukaan miring.
 - Parameter fisika terpusat dalam resource.
+- Scene uji lintasan dan debug display.
+
+Ollie dan trik dipindahkan ke Tahap 4 agar Tahap 2 fokus pada gerak dasar.
 
 **Exit criteria:** Loop bermain dasar stabil, tidak jitter, dan test fisika lulus.
 
@@ -290,8 +293,8 @@ memengaruhi mode offline.
 | Repository dan dokumentasi | Selesai (Tahap 0) |
 | Konfigurasi Godot dasar | Selesai (Tahap 0) |
 | Scene boot minimal | Selesai (Tahap 0) |
-| Karakter dan papan | Belum |
-| Fisika skateboard | Belum |
+| Karakter dan papan | Selesai (Tahap 1) |
+| Fisika skateboard | Selesai (Tahap 2) |
 | Kamera dan animasi | Belum |
 | Dunia dan challenge | Belum |
 | Audio dan atmosfer | Belum |

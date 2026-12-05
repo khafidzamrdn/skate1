@@ -1,0 +1,128 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/skateboard/skateboard_rig.gd" id="1_rig"]
+[ext_resource type="Material" path="res://assets/skateboard/materials/M_DeckWood.tres" id="2_deck"]
+[ext_resource type="Material" path="res://assets/skateboard/materials/M_GripTape.tres" id="3_grip"]
+[ext_resource type="Material" path="res://assets/skateboard/materials/M_TruckMetal.tres" id="4_truck"]
+[ext_resource type="Material" path="res://assets/skateboard/materials/M_Wheel.tres" id="5_wheel"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_deck"]
+size = Vector3(0.23, 0.012, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_grip"]
+size = Vector3(0.215, 0.002, 0.58)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tip"]
+size = Vector3(0.23, 0.012, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_baseplate"]
+size = Vector3(0.08, 0.012, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hanger"]
+size = Vector3(0.2, 0.03, 0.04)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_axle"]
+top_radius = 0.008
+bottom_radius = 0.008
+height = 0.24
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wheel"]
+top_radius = 0.032
+bottom_radius = 0.032
+height = 0.028
+radial_segments = 12
+rings = 1
+
+[node name="Skateboard" type="Node3D"]
+script = ExtResource("1_rig")
+
+[node name="Deck" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_deck")
+material_override = ExtResource("2_deck")
+
+[node name="GripTape" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.007, 0)
+mesh = SubResource("BoxMesh_grip")
+material_override = ExtResource("3_grip")
+
+[node name="Nose" type="Node3D" parent="."]
+position = Vector3(0, 0, -0.3)
+rotation = Vector3(0.261799, 0, 0)
+
+[node name="NoseMesh" type="MeshInstance3D" parent="Nose"]
+position = Vector3(0, 0, -0.06)
+mesh = SubResource("BoxMesh_tip")
+material_override = ExtResource("2_deck")
+
+[node name="Tail" type="Node3D" parent="."]
+position = Vector3(0, 0, 0.3)
+rotation = Vector3(-0.261799, 0, 0)
+
+[node name="TailMesh" type="MeshInstance3D" parent="Tail"]
+position = Vector3(0, 0, 0.06)
+mesh = SubResource("BoxMesh_tip")
+material_override = ExtResource("2_deck")
+
+[node name="TruckFront" type="Node3D" parent="."]
+position = Vector3(0, 0, -0.225)
+
+[node name="Baseplate" type="MeshInstance3D" parent="TruckFront"]
+position = Vector3(0, -0.012, 0)
+mesh = SubResource("BoxMesh_baseplate")
+material_override = ExtResource("4_truck")
+
+[node name="Hanger" type="MeshInstance3D" parent="TruckFront"]
+position = Vector3(0, -0.03, 0)
+mesh = SubResource("BoxMesh_hanger")
+material_override = ExtResource("4_truck")
+
+[node name="Axle" type="MeshInstance3D" parent="TruckFront"]
+position = Vector3(0, -0.05, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("CylinderMesh_axle")
+material_override = ExtResource("4_truck")
+
+[node name="WheelFL" type="MeshInstance3D" parent="TruckFront"]
+position = Vector3(-0.105, -0.05, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("CylinderMesh_wheel")
+material_override = ExtResource("5_wheel")
+
+[node name="WheelFR" type="MeshInstance3D" parent="TruckFront"]
+position = Vector3(0.105, -0.05, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("CylinderMesh_wheel")
+material_override = ExtResource("5_wheel")
+
+[node name="TruckBack" type="Node3D" parent="."]
+position = Vector3(0, 0, 0.225)
+
+[node name="Baseplate" type="MeshInstance3D" parent="TruckBack"]
+position = Vector3(0, -0.012, 0)
+mesh = SubResource("BoxMesh_baseplate")
+material_override = ExtResource("4_truck")
+
+[node name="Hanger" type="MeshInstance3D" parent="TruckBack"]
+position = Vector3(0, -0.03, 0)
+mesh = SubResource("BoxMesh_hanger")
+material_override = ExtResource("4_truck")
+
+[node name="Axle" type="MeshInstance3D" parent="TruckBack"]
+position = Vector3(0, -0.05, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("CylinderMesh_axle")
+material_override = ExtResource("4_truck")
+
+[node name="WheelBL" type="MeshInstance3D" parent="TruckBack"]
+position = Vector3(-0.105, -0.05, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("CylinderMesh_wheel")
+material_override = ExtResource("5_wheel")
+
+[node name="WheelBR" type="MeshInstance3D" parent="TruckBack"]
+position = Vector3(0.105, -0.05, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("CylinderMesh_wheel")
+material_override = ExtResource("5_wheel")

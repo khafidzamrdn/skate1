@@ -1,0 +1,255 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/character_rig.gd" id="1_rig"]
+[ext_resource type="Material" path="res://assets/characters/materials/M_BodyBlack.tres" id="2_body"]
+[ext_resource type="Material" path="res://assets/characters/materials/M_MantleBeige.tres" id="3_mantle"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_pelvis"]
+radius = 0.13
+height = 0.22
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_torso"]
+radius = 0.14
+height = 0.46
+radial_segments = 10
+rings = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_neck"]
+top_radius = 0.055
+bottom_radius = 0.055
+height = 0.16
+radial_segments = 8
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+radius = 0.12
+height = 0.24
+radial_segments = 10
+rings = 6
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_upper_arm"]
+radius = 0.045
+height = 0.30
+radial_segments = 6
+rings = 3
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_lower_arm"]
+radius = 0.04
+height = 0.28
+radial_segments = 6
+rings = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_hand"]
+radius = 0.052
+height = 0.104
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_thigh"]
+radius = 0.065
+height = 0.40
+radial_segments = 8
+rings = 3
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_shin"]
+radius = 0.055
+height = 0.42
+radial_segments = 8
+rings = 3
+
+[sub_resource type="BoxMesh" id="BoxMesh_shoe"]
+size = Vector3(0.09, 0.13, 0.22)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mantle_upper"]
+top_radius = 0.14
+bottom_radius = 0.32
+height = 0.32
+radial_segments = 8
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mantle_lower"]
+top_radius = 0.32
+bottom_radius = 0.35
+height = 0.21
+radial_segments = 8
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="BoxMesh" id="BoxMesh_mantle_flap"]
+size = Vector3(0.4, 0.28, 0.02)
+
+[node name="PlayerCharacter" type="Node3D"]
+
+[node name="Rig" type="Node3D" parent="."]
+script = ExtResource("1_rig")
+
+[node name="Hips" type="Node3D" parent="Rig"]
+position = Vector3(0, 0.95, 0)
+
+[node name="PelvisMesh" type="MeshInstance3D" parent="Rig/Hips"]
+position = Vector3(0, -0.02, 0)
+mesh = SubResource("CapsuleMesh_pelvis")
+material_override = ExtResource("2_body")
+
+[node name="Spine" type="Node3D" parent="Rig/Hips"]
+position = Vector3(0, 0.11, 0)
+
+[node name="TorsoMesh" type="MeshInstance3D" parent="Rig/Hips/Spine"]
+position = Vector3(0, 0.13, 0)
+mesh = SubResource("CapsuleMesh_torso")
+material_override = ExtResource("2_body")
+
+[node name="Chest" type="Node3D" parent="Rig/Hips/Spine"]
+position = Vector3(0, 0.23, 0)
+
+[node name="Neck" type="Node3D" parent="Rig/Hips/Spine/Chest"]
+position = Vector3(0, 0.06, 0)
+
+[node name="NeckMesh" type="MeshInstance3D" parent="Rig/Hips/Spine/Chest/Neck"]
+position = Vector3(0, 0.04, 0)
+mesh = SubResource("CylinderMesh_neck")
+material_override = ExtResource("2_body")
+
+[node name="Head" type="Node3D" parent="Rig/Hips/Spine/Chest/Neck"]
+position = Vector3(0, 0.08, 0)
+
+[node name="HeadMesh" type="MeshInstance3D" parent="Rig/Hips/Spine/Chest/Neck/Head"]
+position = Vector3(0, 0.11, 0)
+mesh = SubResource("SphereMesh_head")
+material_override = ExtResource("2_body")
+
+[node name="Shoulder.L" type="Node3D" parent="Rig/Hips/Spine/Chest"]
+position = Vector3(-0.19, 0.15, 0)
+
+[node name="UpperArm.L" type="Node3D" parent="Rig/Hips/Spine/Chest/Shoulder.L"]
+
+[node name="UpperArmMesh.L" type="MeshInstance3D" parent="Rig/Hips/Spine/Chest/Shoulder.L/UpperArm.L"]
+position = Vector3(0, -0.15, 0)
+mesh = SubResource("CapsuleMesh_upper_arm")
+material_override = ExtResource("2_body")
+
+[node name="LowerArm.L" type="Node3D" parent="Rig/Hips/Spine/Chest/Shoulder.L/UpperArm.L"]
+position = Vector3(0, -0.3, 0)
+
+[node name="LowerArmMesh.L" type="MeshInstance3D" parent="Rig/Hips/Spine/Chest/Shoulder.L/UpperArm.L/LowerArm.L"]
+position = Vector3(0, -0.14, 0)
+mesh = SubResource("CapsuleMesh_lower_arm")
+material_override = ExtResource("2_body")
+
+[node name="Hand.L" type="Node3D" parent="Rig/Hips/Spine/Chest/Shoulder.L/UpperArm.L/LowerArm.L"]
+position = Vector3(0, -0.28, 0)
+
+[node name="HandMesh.L" type="MeshInstance3D" parent="Rig/Hips/Spine/Chest/Shoulder.L/UpperArm.L/LowerArm.L/Hand.L"]
+position = Vector3(0, -0.03, 0)
+mesh = SubResource("SphereMesh_hand")
+material_override = ExtResource("2_body")
+
+[node name="Shoulder.R" type="Node3D" parent="Rig/Hips/Spine/Chest"]
+position = Vector3(0.19, 0.15, 0)
+
+[node name="UpperArm.R" type="Node3D" parent="Rig/Hips/Spine/Chest/Shoulder.R"]
+
+[node name="UpperArmMesh.R" type="MeshInstance3D" parent="Rig/Hips/Spine/Chest/Shoulder.R/UpperArm.R"]
+position = Vector3(0, -0.15, 0)
+mesh = SubResource("CapsuleMesh_upper_arm")
+material_override = ExtResource("2_body")
+
+[node name="LowerArm.R" type="Node3D" parent="Rig/Hips/Spine/Chest/Shoulder.R/UpperArm.R"]
+position = Vector3(0, -0.3, 0)
+
+[node name="LowerArmMesh.R" type="MeshInstance3D" parent="Rig/Hips/Spine/Chest/Shoulder.R/UpperArm.R/LowerArm.R"]
+position = Vector3(0, -0.14, 0)
+mesh = SubResource("CapsuleMesh_lower_arm")
+material_override = ExtResource("2_body")
+
+[node name="Hand.R" type="Node3D" parent="Rig/Hips/Spine/Chest/Shoulder.R/UpperArm.R/LowerArm.R"]
+position = Vector3(0, -0.28, 0)
+
+[node name="HandMesh.R" type="MeshInstance3D" parent="Rig/Hips/Spine/Chest/Shoulder.R/UpperArm.R/LowerArm.R/Hand.R"]
+position = Vector3(0, -0.03, 0)
+mesh = SubResource("SphereMesh_hand")
+material_override = ExtResource("2_body")
+
+[node name="Mantle" type="Node3D" parent="Rig/Hips/Spine/Chest"]
+position = Vector3(0, 0.06, 0)
+
+[node name="MantleRoot" type="Node3D" parent="Rig/Hips/Spine/Chest/Mantle"]
+
+[node name="MantleUpperMesh" type="MeshInstance3D" parent="Rig/Hips/Spine/Chest/Mantle/MantleRoot"]
+position = Vector3(0, -0.16, 0)
+rotation = Vector3(0, 0, 0.0523599)
+scale = Vector3(1, 1, 0.85)
+mesh = SubResource("CylinderMesh_mantle_upper")
+material_override = ExtResource("3_mantle")
+
+[node name="MantleMid" type="Node3D" parent="Rig/Hips/Spine/Chest/Mantle/MantleRoot"]
+position = Vector3(0, -0.32, 0)
+
+[node name="MantleLowerMesh" type="MeshInstance3D" parent="Rig/Hips/Spine/Chest/Mantle/MantleRoot/MantleMid"]
+position = Vector3(0, -0.105, 0)
+rotation = Vector3(0, 0, -0.0349066)
+scale = Vector3(1, 1, 0.9)
+mesh = SubResource("CylinderMesh_mantle_lower")
+material_override = ExtResource("3_mantle")
+
+[node name="MantleEnd" type="Node3D" parent="Rig/Hips/Spine/Chest/Mantle/MantleRoot/MantleMid"]
+position = Vector3(0, -0.21, 0)
+
+[node name="MantleBackFlap" type="MeshInstance3D" parent="Rig/Hips/Spine/Chest/Mantle/MantleRoot/MantleMid/MantleEnd"]
+position = Vector3(0.03, -0.14, 0.1)
+rotation = Vector3(-0.07, 0, 0.10472)
+mesh = SubResource("BoxMesh_mantle_flap")
+material_override = ExtResource("3_mantle")
+
+[node name="Thigh.L" type="Node3D" parent="Rig/Hips"]
+position = Vector3(-0.1, 0, 0)
+
+[node name="ThighMesh.L" type="MeshInstance3D" parent="Rig/Hips/Thigh.L"]
+position = Vector3(0, -0.2, 0)
+mesh = SubResource("CapsuleMesh_thigh")
+material_override = ExtResource("2_body")
+
+[node name="Shin.L" type="Node3D" parent="Rig/Hips/Thigh.L"]
+position = Vector3(0, -0.4, 0)
+
+[node name="ShinMesh.L" type="MeshInstance3D" parent="Rig/Hips/Thigh.L/Shin.L"]
+position = Vector3(0, -0.21, 0)
+mesh = SubResource("CapsuleMesh_shin")
+material_override = ExtResource("2_body")
+
+[node name="Foot.L" type="Node3D" parent="Rig/Hips/Thigh.L/Shin.L"]
+position = Vector3(0, -0.42, 0)
+
+[node name="ShoeMesh.L" type="MeshInstance3D" parent="Rig/Hips/Thigh.L/Shin.L/Foot.L"]
+position = Vector3(0, -0.065, 0)
+mesh = SubResource("BoxMesh_shoe")
+material_override = ExtResource("2_body")
+
+[node name="Thigh.R" type="Node3D" parent="Rig/Hips"]
+position = Vector3(0.1, 0, 0)
+
+[node name="ThighMesh.R" type="MeshInstance3D" parent="Rig/Hips/Thigh.R"]
+position = Vector3(0, -0.2, 0)
+mesh = SubResource("CapsuleMesh_thigh")
+material_override = ExtResource("2_body")
+
+[node name="Shin.R" type="Node3D" parent="Rig/Hips/Thigh.R"]
+position = Vector3(0, -0.4, 0)
+
+[node name="ShinMesh.R" type="MeshInstance3D" parent="Rig/Hips/Thigh.R/Shin.R"]
+position = Vector3(0, -0.21, 0)
+mesh = SubResource("CapsuleMesh_shin")
+material_override = ExtResource("2_body")
+
+[node name="Foot.R" type="Node3D" parent="Rig/Hips/Thigh.R/Shin.R"]
+position = Vector3(0, -0.42, 0)
+
+[node name="ShoeMesh.R" type="MeshInstance3D" parent="Rig/Hips/Thigh.R/Shin.R/Foot.R"]
+position = Vector3(0, -0.065, 0)
+mesh = SubResource("BoxMesh_shoe")
+material_override = ExtResource("2_body")

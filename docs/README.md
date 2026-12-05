@@ -6,5 +6,7 @@ Indeks dokumen proyek:
 |---|---|
 | [`../PROJECT_PLAN.md`](../PROJECT_PLAN.md) | Visi, fitur, prinsip teknis, dan rencana Tahap 0–12. |
 | [`PROJECT_STRUCTURE.md`](PROJECT_STRUCTURE.md) | Struktur folder, penamaan, batas modul, dan performa Android. |
+| [`STAGE1_MODEL_GUIDE.md`](STAGE1_MODEL_GUIDE.md) | Model karakter/papan Tahap 1: rig, material, offset, dan cara pakai. |
+| [`STAGE2_PHYSICS_GUIDE.md`](STAGE2_PHYSICS_GUIDE.md) | Fisika skateboard Tahap 2: model gerak, parameter, lereng, dan pengujian. |
 
 Dokumen baru ditambahkan ke tabel ini agar mudah ditemukan.

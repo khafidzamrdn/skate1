@@ -23,12 +23,13 @@ res://
 │   └── ui/                    # scene UI
 ├── scripts/                   # kode proyek (.gd)
 │   ├── core/                  # service dan bootstrap
-│   ├── player/                # controller, fisika, config, ground detection
+│   ├── player/                # controller, fisika, animasi, mantel, config
 │   ├── skateboard/            # referensi komponen dan offset papan
-│   ├── camera/                # logika kamera
+│   ├── camera/                # follow, collision, zoom, dan shake kamera
 │   ├── world/                 # streaming dan lingkungan
-│   └── ui/                    # logika UI
+│   └── ui/                    # debug display dan kontrol touchscreen
 ├── resources/                 # resource konfigurasi (.tres)
+│   ├── player/                # parameter mantel
 │   └── skateboard/            # parameter fisika papan
 ├── assets/                    # aset visual
 │   ├── characters/
@@ -75,11 +76,11 @@ Nama root node pada scene mengikuti nama file dalam PascalCase.
 | Modul | Tanggung jawab | Tidak boleh |
 |---|---|---|
 | `scripts/core` | Bootstrap dan service lintas sistem | Berisi logika level |
-| `scripts/player` | Input gerak, state, fisika papan, trik | Mengatur UI atau audio global |
+| `scripts/player` | Input gerak, state, fisika papan, animasi, mantel, trik | Mengatur UI atau audio global |
 | `scripts/skateboard` | Referensi komponen, offset, dan konfigurasi papan | Mengatur input atau state pemain |
-| `scripts/camera` | Follow, orbit, zoom, shake kamera | Mengubah state pemain |
+| `scripts/camera` | Follow, orbit, zoom, collision, shake kamera | Mengubah state pemain |
 | `scripts/world` | Membangun area, collider, spawn, streaming | Menyimpan progres pemain |
-| `scripts/ui` | Menampilkan data dan input UI | Menjadi sumber kebenaran gameplay |
+| `scripts/ui` | Menampilkan data, kontrol touch, dan input UI | Menjadi sumber kebenaran gameplay |
 
 Aturan komunikasi:
 

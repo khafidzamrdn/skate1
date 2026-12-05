@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/camera/cinematic_camera.gd" id="1_camera"]
+
+[node name="CinematicCamera" type="Camera3D"]
+current = true
+fov = 68.0
+near = 0.1
+far = 400.0
+script = ExtResource("1_camera")

@@ -1,10 +1,13 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/skateboard_controller.gd" id="1_controller"]
 [ext_resource type="Script" path="res://scripts/player/ground_detection.gd" id="2_ground"]
 [ext_resource type="Resource" path="res://resources/skateboard/skateboard_config_default.tres" id="3_config"]
 [ext_resource type="PackedScene" path="res://scenes/skateboard/skateboard.tscn" id="4_board"]
 [ext_resource type="PackedScene" path="res://scenes/characters/player_character.tscn" id="5_rider"]
+[ext_resource type="Script" path="res://scripts/player/rider_animator.gd" id="6_animator"]
+[ext_resource type="Script" path="res://scripts/player/cape_controller.gd" id="7_cape"]
+[ext_resource type="Resource" path="res://resources/player/cape_config_default.tres" id="8_cape_config"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_board"]
 radius = 0.06
@@ -33,5 +36,16 @@ script = ExtResource("2_ground")
 [node name="Skateboard" parent="Visual" instance=ExtResource("4_board")]
 
 [node name="Rider" parent="Visual" instance=ExtResource("5_rider")]
-position = Vector3(0, 0.09, 0)
+position = Vector3(0, 0.008, 0)
 rotation = Vector3(0, -1.5708, 0)
+
+[node name="RiderAnimator" type="Node3D" parent="Visual"]
+script = ExtResource("6_animator")
+player_path = NodePath("../..")
+character_path = NodePath("../Rider")
+
+[node name="CapeController" type="Node3D" parent="Visual"]
+script = ExtResource("7_cape")
+player_path = NodePath("../..")
+character_path = NodePath("../Rider")
+config = ExtResource("8_cape_config")

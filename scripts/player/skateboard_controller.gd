@@ -23,6 +23,7 @@ const INPUT_BRAKE := "skate_brake"
 const INPUT_LEFT := "skate_left"
 const INPUT_RIGHT := "skate_right"
 const INPUT_RESET := "skate_reset"
+const INPUT_PREP := "skate_prep"
 
 @export var config: SkateboardConfig
 @export var input_enabled := true
@@ -34,6 +35,8 @@ var heading := Vector3.FORWARD
 var current_steer := 0.0
 var push_cooldown := 0.0
 var is_pushing := false
+var brake_active := false
+var prep_active := false
 
 var _push_timer := 0.0
 var _push_target := 0.0
@@ -44,6 +47,7 @@ var _last_grounded := false
 var _test_push := false
 var _test_brake := false
 var _test_steer := 0.0
+var _test_prep := false
 var _test_reset := false
 
 
@@ -81,19 +85,25 @@ func _physics_process(delta: float) -> void:
 	var push_held := false
 	var brake_held := false
 	var steer_input := 0.0
+	var prep_held := false
 	var reset_pressed := false
 
 	if input_enabled:
 		push_held = Input.is_action_pressed(INPUT_PUSH)
 		brake_held = Input.is_action_pressed(INPUT_BRAKE)
 		steer_input = Input.get_axis(INPUT_LEFT, INPUT_RIGHT)
+		prep_held = Input.is_action_pressed(INPUT_PREP)
 		reset_pressed = Input.is_action_just_pressed(INPUT_RESET)
 	else:
 		push_held = _test_push
 		brake_held = _test_brake
 		steer_input = _test_steer
+		prep_held = _test_prep
 		reset_pressed = _test_reset
 		_test_reset = false
+
+	brake_active = brake_held
+	prep_active = prep_held
 
 	if reset_pressed:
 		reset_player()
@@ -274,6 +284,8 @@ func reset_player() -> void:
 	current_steer = 0.0
 	push_cooldown = 0.0
 	is_pushing = false
+	brake_active = false
+	prep_active = false
 	_push_timer = 0.0
 	_push_target = 0.0
 	_last_grounded = false
@@ -293,11 +305,13 @@ func reset_player() -> void:
 		visual.global_transform = visual_transform
 
 
-func set_test_controls(push: bool, brake: bool, steer: float) -> void:
+func set_test_controls(push: bool, brake: bool, steer: float,
+		prep := false) -> void:
 	input_enabled = false
 	_test_push = push
 	_test_brake = brake
 	_test_steer = clampf(steer, -1.0, 1.0)
+	_test_prep = prep
 
 
 func request_test_reset() -> void:
@@ -306,6 +320,14 @@ func request_test_reset() -> void:
 
 func use_player_input() -> void:
 	input_enabled = true
+
+
+func is_grounded() -> bool:
+	return ground_detection != null and ground_detection.is_grounded
+
+
+func is_airborne() -> bool:
+	return not is_grounded()
 
 
 func get_telemetry() -> Dictionary:
@@ -326,6 +348,9 @@ func get_telemetry() -> Dictionary:
 		"heading": heading,
 		"fps": Engine.get_frames_per_second(),
 		"pushing": is_pushing,
+		"braking": brake_active,
+		"prep": prep_active,
+		"airborne": not grounded,
 	}
 
 

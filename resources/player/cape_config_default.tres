@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CapeConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/cape_config.gd" id="1_config"]
+
+[resource]
+script = ExtResource("1_config")
+stiffness = 24.0
+damping = 5.2
+movement_response = 0.032
+acceleration_response = 0.0045
+max_movement_angle_degrees = 32.0
+wind_influence = 0.2
+wind_direction = Vector3(0.65, 0, 0.35)
+wind_gust_amount = 0.35
+air_response = 0.16
+landing_impulse = 0.08
+root_response = 0.2
+mid_response = 0.35
+end_response = 0.45
+lod_start_distance = 22.0
+lod_end_distance = 38.0

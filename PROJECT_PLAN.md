@@ -4,8 +4,8 @@ Dokumen ini adalah acuan visi, ruang lingkup, dan urutan pengembangan Project
 Skate. Project dibangun dari nol; tidak memakai kode atau aset dari prototype
 repository lain. Perubahan besar pada arah proyek harus memperbarui dokumen ini.
 
-- **Status:** Tahap 2 — Fisika skateboard
-- **Versi:** `0.3.0`
+- **Status:** Tahap 3 — Animasi, kamera, mantel, dan kontrol Android
+- **Versi:** `0.4.0`
 - **Terakhir diperbarui:** 2026-12-05
 
 ## 1. Ringkasan
@@ -167,13 +167,20 @@ Ollie dan trik dipindahkan ke Tahap 4 agar Tahap 2 fokus pada gerak dasar.
 
 **Deliverable:**
 
-- Animasi dasar: idle, push, carve, ollie, air, land, bail.
-- Simulasi mantel sederhana tanpa plugin cloth berat.
-- Wide Cinematic Dynamic Camera sesuai konsep.
-- Kontrol sentuh dan gamepad yang nyaman.
+- Animasi dasar prosedural: idle, cruise, push, carve kiri/kanan,
+  jump preparation, airborne, landing, dan braking.
+- Simulasi mantel spring tiga bone tanpa plugin cloth berat, lengkap dengan
+  parameter dan LOD jarak kamera.
+- Wide Cinematic Dynamic Camera: follow halus, jarak dinamis, look-ahead,
+  collision, FOV halus, dan landing shake ringan.
+- Kontrol sentuh Simple/Advanced yang memakai InputMap yang sama dengan
+  keyboard. Gamepad ditunda sampai kebutuhan rilis jelas.
+- Scene pengujian terintegrasi dengan runway, ramp, plateau, drop, obstacle,
+  kamera, touch UI, dan debug display.
 
-**Exit criteria:** Dapat dimainkan di Android dengan kamera dan animasi yang
-tidak mengganggu kontrol; target performa terukur.
+**Exit criteria:** Sistem terintegrasi dan lolos test otomatis. Validasi sensasi
+kontrol dan performa di perangkat Android fisik dilakukan sebelum rilis.
+Ollie, trik, dan bail tetap berada di Tahap 4.
 
 ### Tahap 4 — Trik, collision, dan ragdoll sederhana
 
@@ -295,7 +302,10 @@ memengaruhi mode offline.
 | Scene boot minimal | Selesai (Tahap 0) |
 | Karakter dan papan | Selesai (Tahap 1) |
 | Fisika skateboard | Selesai (Tahap 2) |
-| Kamera dan animasi | Belum |
+| Animasi karakter | Selesai (Tahap 3) |
+| Kamera sinematik | Selesai (Tahap 3) |
+| Mantel dinamis | Selesai (Tahap 3) |
+| Kontrol touchscreen | Selesai (Tahap 3) |
 | Dunia dan challenge | Belum |
 | Audio dan atmosfer | Belum |
 | Save dan progression | Belum |

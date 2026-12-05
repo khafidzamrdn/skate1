@@ -1,0 +1,224 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/skateboard_player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/camera/cinematic_camera.tscn" id="2_camera"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="3_touch"]
+[ext_resource type="Script" path="res://scripts/ui/stage3_debug_display.gd" id="4_debug"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_stage3"]
+sky_top_color = Color(0.32, 0.52, 0.78, 1)
+sky_horizon_color = Color(0.77, 0.82, 0.83, 1)
+ground_bottom_color = Color(0.18, 0.23, 0.2, 1)
+ground_horizon_color = Color(0.77, 0.82, 0.83, 1)
+
+[sub_resource type="Sky" id="Sky_stage3"]
+sky_material = SubResource("ProceduralSkyMaterial_stage3")
+
+[sub_resource type="Environment" id="Environment_stage3"]
+background_mode = 2
+sky = SubResource("Sky_stage3")
+ambient_light_source = 3
+ambient_light_energy = 0.65
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flat"]
+albedo_color = Color(0.43, 0.59, 0.37, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ramp"]
+albedo_color = Color(0.55, 0.57, 0.46, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plateau"]
+albedo_color = Color(0.49, 0.53, 0.42, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_obstacle"]
+albedo_color = Color(0.79, 0.45, 0.24, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tree"]
+albedo_color = Color(0.21, 0.38, 0.25, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_flat"]
+size = Vector3(24, 1, 32)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_flat"]
+size = Vector3(24, 1, 32)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ramp"]
+size = Vector3(18, 1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ramp"]
+size = Vector3(18, 1, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_plateau"]
+size = Vector3(18, 1, 7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_plateau"]
+size = Vector3(18, 1, 7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_landing"]
+size = Vector3(20, 1, 18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_landing"]
+size = Vector3(20, 1, 18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_obstacle"]
+size = Vector3(1.8, 0.28, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_obstacle"]
+size = Vector3(1.8, 0.28, 0.6)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pine"]
+top_radius = 0.0
+bottom_radius = 1.15
+height = 4.2
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_trunk"]
+top_radius = 0.12
+bottom_radius = 0.16
+height = 1.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trunk"]
+albedo_color = Color(0.34, 0.24, 0.16, 1)
+roughness = 1.0
+
+[node name="Stage3GameplayTest" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_stage3")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.872665, -0.610865, 0)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="Track" type="Node3D" parent="."]
+
+[node name="FlatStart" type="StaticBody3D" parent="Track"]
+position = Vector3(0, -0.5, 8)
+
+[node name="Mesh" type="MeshInstance3D" parent="Track/FlatStart"]
+mesh = SubResource("BoxMesh_flat")
+material_override = SubResource("StandardMaterial3D_flat")
+
+[node name="Shape" type="CollisionShape3D" parent="Track/FlatStart"]
+shape = SubResource("BoxShape3D_flat")
+
+[node name="Ramp" type="StaticBody3D" parent="Track"]
+position = Vector3(0, 0.1036, -13)
+rotation = Vector3(0.119428, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Track/Ramp"]
+mesh = SubResource("BoxMesh_ramp")
+material_override = SubResource("StandardMaterial3D_ramp")
+
+[node name="Shape" type="CollisionShape3D" parent="Track/Ramp"]
+shape = SubResource("BoxShape3D_ramp")
+
+[node name="Plateau" type="StaticBody3D" parent="Track"]
+position = Vector3(0, 0.7, -21.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Track/Plateau"]
+mesh = SubResource("BoxMesh_plateau")
+material_override = SubResource("StandardMaterial3D_plateau")
+
+[node name="Shape" type="CollisionShape3D" parent="Track/Plateau"]
+shape = SubResource("BoxShape3D_plateau")
+
+[node name="DropLanding" type="StaticBody3D" parent="Track"]
+position = Vector3(0, -0.5, -34)
+
+[node name="Mesh" type="MeshInstance3D" parent="Track/DropLanding"]
+mesh = SubResource("BoxMesh_landing")
+material_override = SubResource("StandardMaterial3D_flat")
+
+[node name="Shape" type="CollisionShape3D" parent="Track/DropLanding"]
+shape = SubResource("BoxShape3D_landing")
+
+[node name="Obstacle" type="StaticBody3D" parent="Track"]
+position = Vector3(5.4, 0.14, 3.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="Track/Obstacle"]
+mesh = SubResource("BoxMesh_obstacle")
+material_override = SubResource("StandardMaterial3D_obstacle")
+
+[node name="Shape" type="CollisionShape3D" parent="Track/Obstacle"]
+shape = SubResource("BoxShape3D_obstacle")
+
+[node name="Scenery" type="Node3D" parent="."]
+
+[node name="PineA" type="Node3D" parent="Scenery"]
+position = Vector3(-15, 2.0, -4)
+
+[node name="Trunk" type="MeshInstance3D" parent="Scenery/PineA"]
+position = Vector3(0, -1.65, 0)
+mesh = SubResource("CylinderMesh_trunk")
+material_override = SubResource("StandardMaterial3D_trunk")
+
+[node name="Canopy" type="MeshInstance3D" parent="Scenery/PineA"]
+mesh = SubResource("CylinderMesh_pine")
+material_override = SubResource("StandardMaterial3D_tree")
+
+[node name="PineB" type="Node3D" parent="Scenery"]
+position = Vector3(-17, 2.8, -20)
+
+[node name="Canopy" type="MeshInstance3D" parent="Scenery/PineB"]
+mesh = SubResource("CylinderMesh_pine")
+material_override = SubResource("StandardMaterial3D_tree")
+
+[node name="PineC" type="Node3D" parent="Scenery"]
+position = Vector3(15, 2.3, -10)
+
+[node name="Canopy" type="MeshInstance3D" parent="Scenery/PineC"]
+mesh = SubResource("CylinderMesh_pine")
+material_override = SubResource("StandardMaterial3D_tree")
+
+[node name="PineD" type="Node3D" parent="Scenery"]
+position = Vector3(18, 3.1, -28)
+
+[node name="Canopy" type="MeshInstance3D" parent="Scenery/PineD"]
+mesh = SubResource("CylinderMesh_pine")
+material_override = SubResource("StandardMaterial3D_tree")
+
+[node name="PineE" type="Node3D" parent="Scenery"]
+position = Vector3(-13, 1.7, 16)
+
+[node name="Canopy" type="MeshInstance3D" parent="Scenery/PineE"]
+mesh = SubResource("CylinderMesh_pine")
+material_override = SubResource("StandardMaterial3D_tree")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector3(0, 0.082, 12)
+
+[node name="CinematicCamera" parent="." instance=ExtResource("2_camera")]
+position = Vector3(0, 3.2, 19)
+target_path = NodePath("../Player")
+
+[node name="TouchControls" parent="." instance=ExtResource("3_touch")]
+advanced_mode = true
+
+[node name="DebugUI" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="DebugLabel" type="Label" parent="DebugUI"]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 620.0
+offset_bottom = 260.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 17
+text = "PROJECT SKATE — STAGE 3"
+script = ExtResource("4_debug")
+player_path = NodePath("../../Player")
+animator_path = NodePath("../../Player/Visual/RiderAnimator")
+camera_path = NodePath("../../CinematicCamera")
+touch_controls_path = NodePath("../../TouchControls")
